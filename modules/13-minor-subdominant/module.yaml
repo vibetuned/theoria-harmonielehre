@@ -1,0 +1,34 @@
+slug: 13-minor-subdominant
+title: "Relations to the minor subdominant; the Neapolitan sixth"
+book:
+  chapters: ["XIII"]
+  pages: "270-287"
+
+lessons:
+  - id: minor-subdominant
+    scene: TheMinorSubdominant
+    content: content/en/minor-subdominant.md
+  - id: flat-six
+    scene: TheFlatSix
+    content: content/en/flat-six.md
+  - id: neapolitan
+    scene: TheNeapolitan
+    content: content/en/neapolitan.md
+
+exercises:
+  - type: minor-subdominant
+    key: C
+    items: 2
+    seeds: [1, 2, 3]
+  - type: minor-subdominant
+    key: G
+    items: 2
+    seeds: [1]
+  - type: neapolitan
+    key: C
+    items: 2
+    seeds: [1, 2]
+  - type: neapolitan
+    key: a
+    items: 2
+    seeds: [1]

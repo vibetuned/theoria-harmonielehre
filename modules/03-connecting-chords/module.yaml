@@ -1,0 +1,30 @@
+slug: 03-connecting-chords
+title: "Connecting chords: the harmonic band and the shortest way"
+book:
+  chapters: ["IV"]
+  pages: "43-53"
+
+lessons:
+  - id: four-part-setting
+    scene: FourPartSetting
+    content: content/en/four-part-setting.md
+  - id: harmonic-band
+    scene: HarmonicBand
+    content: content/en/harmonic-band.md
+  - id: shortest-way
+    scene: ShortestWay
+    content: content/en/shortest-way.md
+
+exercises:
+  - type: chord-connection
+    key: C
+    items: 6
+    seeds: [1, 2, 3, 4]
+  - type: chord-connection
+    key: G
+    items: 6
+    seeds: [1, 2]
+  - type: saetzchen
+    key: C
+    items: 8
+    seeds: [1, 2, 3]

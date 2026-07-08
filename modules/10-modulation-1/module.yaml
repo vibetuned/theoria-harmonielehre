@@ -1,0 +1,41 @@
+slug: 10-modulation-1
+title: "Modulation I: the circle of fifths and the first journeys"
+book:
+  chapters: ["IX"]
+  pages: "182-212"
+
+lessons:
+  - id: circle-of-fifths
+    scene: TheCircleOfFifths
+    content: content/en/circle-of-fifths.md
+  - id: three-phases
+    scene: ThreePhases
+    content: content/en/three-phases.md
+  - id: flat-side
+    scene: FlatSide
+    content: content/en/flat-side.md
+  - id: relative-keys
+    scene: RelativeKeys
+    content: content/en/relative-keys.md
+
+exercises:
+  - type: modulation-up
+    key: C
+    items: 2
+    seeds: [1, 2]
+  - type: modulation-down
+    key: C
+    items: 2
+    seeds: [1, 2]
+  - type: modulation-relative
+    key: C
+    items: 2
+    seeds: [1, 2]
+  - type: modulation-up
+    key: a
+    items: 2
+    seeds: [1]
+  - type: modulation-relative
+    key: a
+    items: 2
+    seeds: [1]

@@ -1,0 +1,38 @@
+slug: 08-root-progressions
+title: "Root progressions and connections without a common tone"
+book:
+  chapters: ["VI", "VII"]
+  pages: "137-153"
+
+lessons:
+  - id: root-progressions
+    scene: RootProgressions
+    content: content/en/root-progressions.md
+  - id: no-band-connection
+    scene: NoBandConnection
+    content: content/en/no-band-connection.md
+  - id: design-your-plan
+    scene: DesignYourPlan
+    content: content/en/design-your-plan.md
+
+exercises:
+  - type: no-band-connection
+    key: C
+    items: 2
+    seeds: [1, 2, 3]
+  - type: no-band-connection
+    key: a
+    items: 2
+    seeds: [1, 2]
+  - type: plan-design
+    key: C
+    items: 8
+    seeds: [1, 2, 3]
+  - type: plan-design
+    key: G
+    items: 8
+    seeds: [1, 2]
+  - type: plan-design
+    key: a
+    items: 8
+    seeds: [1, 2]

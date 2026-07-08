@@ -1,0 +1,29 @@
+slug: 12-modulation-2
+title: "Modulation II: the third and fourth circles"
+book:
+  chapters: ["XII"]
+  pages: "253-269"
+
+lessons:
+  - id: farther-journeys
+    scene: FartherJourneys
+    content: content/en/farther-journeys.md
+  - id: third-circle-up
+    scene: ThirdCircleUp
+    content: content/en/third-circle-up.md
+  - id: downward-far
+    scene: DownwardFar
+    content: content/en/downward-far.md
+  - id: the-vehicle
+    scene: TheVehicle
+    content: content/en/the-vehicle.md
+
+exercises:
+  - type: modulation-far
+    key: C
+    items: 2
+    seeds: [1, 2, 3]
+  - type: modulation-far
+    key: G
+    items: 2
+    seeds: [1, 2]

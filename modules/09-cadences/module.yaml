@@ -1,0 +1,37 @@
+slug: 09-cadences
+title: "Closes and cadences; the deceptive cadence; the cadential six-four"
+book:
+  chapters: ["VII", "VIII"]
+  pages: "153-181"
+
+lessons:
+  - id: cadences
+    scene: Cadences
+    content: content/en/cadences.md
+  - id: deceptive
+    scene: DeceptiveCadences
+    content: content/en/deceptive.md
+  - id: six-four-in-cadence
+    scene: SixFourInCadence
+    content: content/en/six-four-in-cadence.md
+  - id: freer-seventh
+    scene: FreerSeventh
+    content: content/en/freer-seventh.md
+
+exercises:
+  - type: cadences
+    key: C
+    items: 3
+    seeds: [1, 2, 3]
+  - type: cadences
+    key: a
+    items: 3
+    seeds: [1, 2]
+  - type: freer-vii
+    key: C
+    items: 2
+    seeds: [1, 2]
+  - type: freer-vii
+    key: a
+    items: 2
+    seeds: [1]

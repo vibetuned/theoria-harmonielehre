@@ -1,0 +1,30 @@
+slug: 05-inversions
+title: "Inversions: the sixth chord and the six-four chord"
+book:
+  chapters: ["IV"]
+  pages: "62-99"
+
+lessons:
+  - id: sixth-chord
+    scene: TheSixthChord
+    content: content/en/sixth-chord.md
+  - id: connecting-sixth-chords
+    scene: ConnectingSixthChords
+    content: content/en/connecting-sixth-chords.md
+  - id: six-four
+    scene: SixFourCadence
+    content: content/en/six-four.md
+
+exercises:
+  - type: sixth-chords
+    key: C
+    items: 6
+    seeds: [1, 2, 3]
+  - type: sixth-chords
+    key: G
+    items: 6
+    seeds: [1, 2]
+  - type: cadential-six-four
+    key: C
+    items: 2
+    seeds: [1, 2, 3]

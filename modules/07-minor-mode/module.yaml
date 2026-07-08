@@ -1,0 +1,51 @@
+slug: 07-minor-mode
+title: "The minor mode and its turning points (Wendepunkte)"
+book:
+  chapters: ["V"]
+  pages: "116-136"
+
+lessons:
+  - id: minor-key
+    scene: TheMinorKey
+    content: content/en/minor-key.md
+  - id: minor-triads
+    scene: MinorTriads
+    content: content/en/minor-triads.md
+  - id: minor-connections
+    scene: MinorConnections
+    content: content/en/minor-connections.md
+  - id: minor-sevenths
+    scene: MinorSevenths
+    content: content/en/minor-sevenths.md
+
+exercises:
+  - type: minor-scale-forms
+    key: a
+    seeds: [1]
+  - type: minor-scale-forms
+    key: e
+    seeds: [1]
+  - type: triad-spelling
+    key: a
+    items: 8
+    seeds: [1, 2]
+  - type: chord-connection
+    key: a
+    items: 6
+    seeds: [1, 2]
+  - type: saetzchen
+    key: a
+    items: 8
+    seeds: [1, 2]
+  - type: cadential-six-four
+    key: a
+    items: 2
+    seeds: [1]
+  - type: seventh-resolution
+    key: a
+    items: 2
+    seeds: [1, 2]
+  - type: seventh-chains
+    key: a
+    items: 2
+    seeds: [1]

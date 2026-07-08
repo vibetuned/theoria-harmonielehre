@@ -1,0 +1,53 @@
+slug: 17-nonharmonic-tones
+title: "'Non-harmonic' tones — and a word on ninth chords"
+book:
+  chapters: ["XVII", "XVIII"]
+  # printed pages estimated from scan-image alignment (printed ≈ pdf page + 9);
+  # verify against the scan before citing in theoria.rules
+  pages: "396-443"
+
+lessons:
+  - id: the-suspension
+    scene: TheSuspension
+    content: content/en/the-suspension.md
+  - id: double-suspension
+    scene: TheDoubleSuspension
+    content: content/en/double-suspension.md
+  - id: passing-tones
+    scene: PassingTones
+    content: content/en/passing-tones.md
+  - id: neighbor-tones
+    scene: NeighborTones
+    content: content/en/neighbor-tones.md
+  - id: the-anticipation
+    scene: TheAnticipation
+    content: content/en/the-anticipation.md
+  - id: ninth-chords
+    scene: NinthChords
+    content: content/en/ninth-chords.md
+
+exercises:
+  - type: suspension
+    key: C
+    items: 2
+    seeds: [1, 2]
+  - type: suspension
+    key: G
+    items: 2
+    seeds: [1]
+  - type: suspension
+    key: a
+    items: 2
+    seeds: [1]
+  - type: dominant-ninth
+    key: C
+    items: 2
+    seeds: [1]
+  - type: dominant-ninth
+    key: E-
+    items: 2
+    seeds: [1]
+  - type: dominant-ninth
+    key: a
+    items: 2
+    seeds: [1]

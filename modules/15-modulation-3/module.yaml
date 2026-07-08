@@ -1,0 +1,29 @@
+slug: 15-modulation-3
+title: "Modulation III: to the 2nd, 5th and 6th circles — by way of stations"
+book:
+  chapters: ["XV"]
+  pages: "342-371"
+
+lessons:
+  - id: by-way-of-stations
+    scene: ByWayOfStations
+    content: content/en/by-way-of-stations.md
+  - id: second-circle
+    scene: TheSecondCircle
+    content: content/en/second-circle.md
+  - id: long-journeys
+    scene: TheLongJourneys
+    content: content/en/long-journeys.md
+  - id: meeting-point
+    scene: TheMeetingPoint
+    content: content/en/meeting-point.md
+
+exercises:
+  - type: modulation-stations
+    key: C
+    items: 2
+    seeds: [1, 2, 3]
+  - type: modulation-stations
+    key: G
+    items: 2
+    seeds: [1, 2]

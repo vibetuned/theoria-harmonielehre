@@ -1,0 +1,27 @@
+slug: 16-chorale
+title: "Chorale harmonization and the closes"
+book:
+  chapters: ["XVI"]
+  pages: "372-395"
+
+lessons:
+  - id: the-chorale
+    scene: TheChorale
+    content: content/en/the-chorale.md
+  - id: the-closes
+    scene: TheCloses
+    content: content/en/the-closes.md
+
+exercises:
+  - type: chorale
+    key: C
+    items: 8
+    seeds: [1, 2, 3]
+  - type: chorale
+    key: G
+    items: 8
+    seeds: [1, 2]
+  - type: chorale
+    key: a
+    items: 8
+    seeds: [1]

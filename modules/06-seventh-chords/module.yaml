@@ -1,0 +1,34 @@
+slug: 06-seventh-chords
+title: "Seventh chords: preparation and resolution"
+book:
+  chapters: ["IV"]
+  pages: "99-115"
+
+lessons:
+  - id: seventh-chord
+    scene: TheSeventhChord
+    content: content/en/seventh-chord.md
+  - id: seventh-inversions
+    scene: SeventhInversions
+    content: content/en/seventh-inversions.md
+  - id: connecting-sevenths
+    scene: ConnectingSevenths
+    content: content/en/connecting-sevenths.md
+
+exercises:
+  - type: seventh-resolution
+    key: C
+    items: 2
+    seeds: [1, 2, 3]
+  - type: seventh-resolution
+    key: G
+    items: 2
+    seeds: [1, 2]
+  - type: seventh-inversions
+    key: C
+    items: 2
+    seeds: [1, 2, 3]
+  - type: seventh-chains
+    key: C
+    items: 2
+    seeds: [1, 2]

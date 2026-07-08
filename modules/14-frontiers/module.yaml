@@ -1,0 +1,34 @@
+slug: 14-frontiers
+title: "At the frontiers of tonality: augmented and vagrant chords"
+book:
+  chapters: ["XIV"]
+  pages: "288-341"
+
+lessons:
+  - id: augmented-triad
+    scene: TheAugmentedTriad
+    content: content/en/augmented-triad.md
+  - id: augmented-sixth
+    scene: TheAugmentedSixth
+    content: content/en/augmented-sixth.md
+  - id: vagrant-connections
+    scene: VagrantConnections
+    content: content/en/vagrant-connections.md
+
+exercises:
+  - type: augmented-triad
+    key: a
+    items: 2
+    seeds: [1, 2]
+  - type: augmented-triad
+    key: e
+    items: 2
+    seeds: [1]
+  - type: augmented-sixth
+    key: C
+    items: 2
+    seeds: [1, 2, 3]
+  - type: augmented-sixth
+    key: a
+    items: 2
+    seeds: [1]

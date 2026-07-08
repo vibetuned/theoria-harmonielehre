@@ -1,0 +1,34 @@
+slug: 11-secondary-dominants
+title: "Secondary dominants, the diminished seventh, meter and harmony"
+book:
+  chapters: ["X", "XI"]
+  pages: "213-252"
+
+lessons:
+  - id: secondary-dominants
+    scene: SecondaryDominants
+    content: content/en/secondary-dominants.md
+  - id: diminished-seventh
+    scene: DiminishedSeventh
+    content: content/en/diminished-seventh.md
+  - id: meter-and-harmony
+    scene: MeterAndHarmony
+    content: content/en/meter-and-harmony.md
+
+exercises:
+  - type: secondary-dominants
+    key: C
+    items: 2
+    seeds: [1, 2, 3]
+  - type: secondary-dominants
+    key: a
+    items: 2
+    seeds: [1, 2]
+  - type: diminished-seventh
+    key: C
+    items: 2
+    seeds: [1, 2]
+  - type: diminished-seventh
+    key: a
+    items: 2
+    seeds: [1]

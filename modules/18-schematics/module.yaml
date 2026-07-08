@@ -1,0 +1,60 @@
+slug: 18-schematics
+title: "Additions and schematic presentations"
+book:
+  chapters: ["XIX"]
+  # printed pages estimated from scan-image alignment (printed ≈ pdf page + 9)
+  pages: "445-480"
+
+# the eight lessons are the chapter's own eight numbered sections;
+# examples/ holds the book's music (OMR MusicXML from the PD 1922 scan)
+lessons:
+  - id: alterations
+    scene: TheAlterations
+    content: content/en/alterations.md
+  - id: shortcuts
+    scene: TheShortcut
+    content: content/en/shortcuts.md
+  - id: all-connections
+    scene: AllConnections
+    content: content/en/all-connections.md
+  - id: curiosities
+    scene: TheCuriosities
+    content: content/en/curiosities.md
+  - id: modulation-schemata
+    scene: ModulationSchemata
+    content: content/en/modulation-schemata.md
+  - id: trifles
+    scene: TheTrifles
+    content: content/en/trifles.md
+  - id: fluctuating-tonality
+    scene: FluctuatingTonality
+    content: content/en/fluctuating-tonality.md
+  - id: chromatic-basis
+    scene: TheChromaticBasis
+    content: content/en/chromatic-basis.md
+
+exercises:
+  - type: altered-dominant
+    key: C
+    items: 2
+    seeds: [1, 2]
+  - type: altered-dominant
+    key: E-
+    items: 2
+    seeds: [1]
+  - type: altered-dominant
+    key: a
+    items: 2
+    seeds: [1]
+  - type: turning-chord
+    key: C
+    items: 1
+    seeds: [1, 2]
+  - type: turning-chord
+    key: G
+    items: 1
+    seeds: [1]
+  - type: turning-chord
+    key: F
+    items: 1
+    seeds: [1]

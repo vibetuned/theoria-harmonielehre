@@ -1,0 +1,44 @@
+slug: 19-whole-tone
+title: "The whole-tone scale; five- and six-part chords; fourth chords"
+book:
+  chapters: ["XX", "XXI", "XXII"]
+  # printed pages estimated from scan-image alignment (printed ≈ pdf page + 9)
+  pages: "489-516"
+
+# presentation lesson + one lesson per chord type; examples/ holds the
+# book's music (OMR MusicXML from the PD 1922 scan)
+lessons:
+  - id: the-whole-tone-scale
+    scene: TheWholeToneScale
+    content: content/en/the-whole-tone-scale.md
+  - id: five-part-chords
+    scene: FivePartChords
+    content: content/en/five-part-chords.md
+  - id: six-part-chords
+    scene: SixPartChords
+    content: content/en/six-part-chords.md
+  - id: quartal-chords
+    scene: QuartalChords
+    content: content/en/quartal-chords.md
+
+exercises:
+  - type: whole-tone-dominant
+    key: C
+    items: 2
+    seeds: [1, 2]
+  - type: whole-tone-dominant
+    key: E-
+    items: 2
+    seeds: [1]
+  - type: whole-tone-dominant
+    key: a
+    items: 1
+    seeds: [1]
+  - type: quartal-spelling
+    key: C
+    items: 6
+    seeds: [1, 2]
+  - type: quartal-spelling
+    key: G
+    items: 6
+    seeds: [1]

@@ -5,9 +5,28 @@ book:
   pages: "20-43"
 
 lessons:
-  - id: diatonic-triads
-    scene: DiatonicTriads
-    content: content/en/diatonic-triads.md
+  # short videos, one idea each (on-screen text: content/<lang>/<id>.md)
+  - id: triad-on-every-degree
+    scene: TriadOnEveryDegree
+    content: content/en/triad-on-every-degree.md
+  - id: three-kinds-of-triad
+    scene: ThreeKindsOfTriad
+    content: content/en/three-kinds-of-triad.md
+  - id: call-them-by-degree
+    scene: CallThemByDegree
+    content: content/en/call-them-by-degree.md
+  - id: four-voices
+    scene: FourVoices
+    content: content/en/four-voices.md
+  - id: double-the-root
+    scene: DoubleTheRoot
+    content: content/en/double-the-root.md
+  - id: close-and-open
+    scene: CloseAndOpen
+    content: content/en/close-and-open.md
+  - id: three-positions
+    scene: ThreePositions
+    content: content/en/three-positions.md
 
 exercises:
   - type: triad-spelling

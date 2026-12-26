@@ -5,15 +5,31 @@ book:
   pages: "62-99"
 
 lessons:
+  # short videos, one idea each (on-screen text: content/<lang>/<id>.md)
   - id: sixth-chord
     scene: TheSixthChord
     content: content/en/sixth-chord.md
-  - id: connecting-sixth-chords
-    scene: ConnectingSixthChords
-    content: content/en/connecting-sixth-chords.md
-  - id: six-four
-    scene: SixFourCadence
-    content: content/en/six-four.md
+  - id: singing-bass
+    scene: ASingingBass
+    content: content/en/singing-bass.md
+  - id: doubling-sixth-chord
+    scene: DoublingTheSixthChord
+    content: content/en/doubling-sixth-chord.md
+  - id: three-kinds-of-motion
+    scene: ThreeKindsOfMotion
+    content: content/en/three-kinds-of-motion.md
+  - id: open-parallels
+    scene: OpenParallels
+    content: content/en/open-parallels.md
+  - id: phrase-with-sixth-chords
+    scene: PhraseWithSixthChords
+    content: content/en/phrase-with-sixth-chords.md
+  - id: six-four-chord
+    scene: TheSixFourChord
+    content: content/en/six-four-chord.md
+  - id: six-four-bass
+    scene: SixFourBass
+    content: content/en/six-four-bass.md
 
 exercises:
   - type: sixth-chords

@@ -65,17 +65,17 @@ modules:
     status: in-progress
   - slug: 14-frontiers
     title: "At the frontiers of tonality: augmented and vagrant chords"
-    book: { chapters: ["XIV"], pages: "288-341" }
+    book: { chapters: ["XIV"], pages: "288-320" }
     status: in-progress
   - slug: 15-modulation-3
     title: "Modulation III: to the 2nd, 5th and 6th circles — by way of stations"
-    book: { chapters: ["XV"], pages: "342-371" }
+    book: { chapters: ["XV"], pages: "321-341" }
     status: in-progress
   # Page ranges from module 16 on are aligned against the markdown extraction
   # (book-extraction/output/harmonielehre); after p. 416 verify against the scan.
   - slug: 16-chorale
     title: "Chorale harmonization and the closes"
-    book: { chapters: ["XVI"], pages: "372-395" }
+    book: { chapters: ["XVI"], pages: "342-371" }
     status: in-progress
   - slug: 17-nonharmonic-tones
     title: "'Non-harmonic' tones: suspensions, passing tones, anticipation; ninth chords"

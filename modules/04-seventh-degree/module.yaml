@@ -5,9 +5,22 @@ book:
   pages: "53-62"
 
 lessons:
-  - id: seventh-degree
-    scene: SeventhDegree
-    content: content/en/seventh-degree.md
+  # short videos, one idea each (on-screen text: content/<lang>/<id>.md)
+  - id: odd-triad
+    scene: OddTriad
+    content: content/en/odd-triad.md
+  - id: prepare-the-dissonance
+    scene: PrepareTheDissonance
+    content: content/en/prepare-the-dissonance.md
+  - id: resolve-the-dissonance
+    scene: ResolveTheDissonance
+    content: content/en/resolve-the-dissonance.md
+  - id: never-double-the-dissonance
+    scene: NeverDoubleTheDissonance
+    content: content/en/never-double-the-dissonance.md
+  - id: four-questions
+    scene: FourQuestions
+    content: content/en/four-questions.md
 
 exercises:
   - type: vii-resolution

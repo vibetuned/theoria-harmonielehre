@@ -7,24 +7,43 @@ book:
   pages: "396-443"
 
 lessons:
+  # short videos, one idea each (on-screen text: content/<lang>/<id>.md)
+  - id: no-foreign-tones
+    scene: NoForeignTones
+    content: content/en/no-foreign-tones.md
   - id: the-suspension
     scene: TheSuspension
     content: content/en/the-suspension.md
+  - id: not-with-its-resolution
+    scene: NotWithItsResolution
+    content: content/en/not-with-its-resolution.md
   - id: double-suspension
     scene: TheDoubleSuspension
     content: content/en/double-suspension.md
+  - id: interrupted-resolution
+    scene: TheInterruptedResolution
+    content: content/en/interrupted-resolution.md
   - id: passing-tones
     scene: PassingTones
     content: content/en/passing-tones.md
+  - id: passing-chords
+    scene: PassingChords
+    content: content/en/passing-chords.md
   - id: neighbor-tones
     scene: NeighborTones
     content: content/en/neighbor-tones.md
   - id: the-anticipation
     scene: TheAnticipation
     content: content/en/the-anticipation.md
-  - id: ninth-chords
-    scene: NinthChords
-    content: content/en/ninth-chords.md
+  - id: the-ninth-chord
+    scene: TheNinthChord
+    content: content/en/the-ninth-chord.md
+  - id: watch-the-fifths
+    scene: WatchTheFifths
+    content: content/en/watch-the-fifths.md
+  - id: the-inversion-that-did-not-exist
+    scene: TheInversionThatDidNotExist
+    content: content/en/the-inversion-that-did-not-exist.md
 
 exercises:
   - type: suspension

@@ -1,20 +1,22 @@
-# The deceptive cadence
+# The deceptive cadence: V to vi
 
-**Source**: Harmonielehre, 3rd ed. (1922), ch. VII pp. 167–174
-("Trugschlüsse": V–VI or V–IV instead of V–I; its value — to prepare the
-real close once more, p. 167). Original English prose.
+**Source**: Harmonielehre, 3rd ed. (1922), ch. VII "Trugschlüsse",
+pp. 167–168 ("die Ersetzung des zu erwartenden Schrittes V–I durch V–VI
+oder V–IV … sie setzt in die Lage, zum wirklichen Schluß noch einmal zu
+rüsten"). Original prose.
 
-Prepare a full cadence and, at the last moment, do not resolve: after V,
-write **VI** (or IV) instead of I. The ear, expecting home, is deceived —
-and the phrase gains time to prepare the true close once more. That is the
-deceptive cadence's whole purpose: not a trick, but an extension.
+Prepare a full close and, at the last moment, put **vi** after V instead
+of I. The ear expected home and is deceived: this is the **deceptive
+cadence** (Trugschluß). Schoenberg values it not as a trick but as a means
+to lengthen the cadence: the close can be prepared once more and then
+lands with more force.
 
-In minor, remember the discovery from the connections chapter: in V–VI the
-leading tone still rises, and the third of VI is doubled.
+## On screen (video: TheDeceptiveCadence)
 
-## Narration (video: DeceptiveCadences)
-
-1. Prepare a cadence: I, IV, V… and the ear already hears home.
-2. But VI arrives instead. Deceived — and the phrase is still alive.
-3. Now the close can be prepared once more — and this time it lands.
-4. The deception is not a trick. It is time, bought for the real ending.
+- title: The deceptive cadence: V to vi
+- expect: You know this close: IV, V, I.
+- deceptive: deceptive
+- instead: Now V goes to vi instead. The ear expected home and is deceived.
+- again-why: The phrase is not over: the close can be prepared once more.
+- again: IV, V, I again, and this time it lands.
+- remember: The deceptive cadence puts vi after V instead of I. It buys time for the real close.

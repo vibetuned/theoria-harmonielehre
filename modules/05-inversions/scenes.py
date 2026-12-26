@@ -1,364 +1,412 @@
-"""Module 05 lessons: the sixth chord and the six-four chord.
+"""Module 05 lessons (Harmonielehre ch. IV, pp. 62-99): the inversions of the
+triad — the sixth chord (its bass line, its doubling), the three kinds of
+motion and the ban on open parallels, a phrase with sixth chords, and the
+six-four chord as an inversion (its cadential use belongs to module 09).
+
+One idea per video; every word on screen comes from content/<lang>/; every
+four-part chord shown is listed in CHORD_EXAMPLES and checked against
+Schoenberg's rules by tests/test_scene_examples.py.
 
 Render:
     PYGLET_SHADOW_WINDOW=0 uv run manimgl courses/harmony-1/modules/05-inversions/scenes.py TheSixthChord -w -l
 """
 
-from manimlib import (
-    DOWN,
-    UP,
-    Arrow,
-    FadeIn,
-    FadeOut,
-    Scene,
-    Text,
-    VGroup,
-    Write,
-)
+import numpy as np
+from manimlib import DOWN, FadeIn, FadeOut, VGroup
 
-from theoria.audio import add_chord_sequence_sound, add_pitches_sound
-from theoria.notation.staff import grand_staff, place_satb
-from theoria.theme import BLUE, HIGHLIGHT, RED
+from theoria.audio import add_pitches_sound
+from theoria.notation.chords import ChordStaff, play_chords, play_voice
+from theoria.notation.lesson import LessonScene, words
+from theoria.theme import BLUE, GREEN, HIGHLIGHT, ORANGE, RED
+
+# --- every four-part example the videos show (bass, tenor, alto, soprano) ---
+I_CLOSE = ("C3", "E4", "G4", "C5")
+I6_EXCHANGE = ("E3", "C4", "G4", "C5")  # bass and tenor trade C and E
+I_OPEN = ("C3", "G3", "E4", "C5")
+V_ROOT = ("G2", "G3", "D4", "B4")
+V6_STEP = ("B2", "G3", "D4", "D5")  # fifth doubled: the bass steps C-B-C
+I6_ROOT_DOUBLED = ("E3", "C4", "G4", "C5")
+I6_FIFTH_DOUBLED = ("E3", "G3", "C4", "G4")
+I6_THIRD_DOUBLED = ("E3", "C4", "G4", "E5")
+IV_MOTION = ("F2", "A3", "F4", "C5")  # bass down, soprano holds, tenor and alto up
+IV_MARCH = ("F3", "C4", "A4", "F5")  # every voice up a fourth: fifths and octaves
+IV_BAND = ("F3", "A3", "F4", "C5")
+PHRASE = (("I", I_CLOSE), ("IV6", ("A2", "C4", "F4", "C5")), ("ii", ("D3", "D4", "F4", "A4")),
+          ("V6", ("B2", "D4", "G4", "D5")), ("I", ("C3", "C4", "G4", "E5")))
+V_PEDAL = ("G2", "D4", "G4", "B4")
+I64_PEDAL = ("G2", "E4", "G4", "C5")  # bass G doubled
+III_LEAP = ("E3", "B3", "G4", "E5")  # root position: the bass must leap to G
+III6_HELD = ("G2", "B3", "E4", "E5")  # sixth chord over G: the bass is already there
+I64_HELD = ("G2", "C4", "G4", "E5")
+V_AFTER = ("G2", "B3", "G4", "D5")
+
+CHORD_EXAMPLES = {
+    "exchange": {"key": "C", "chords": [("I", I_CLOSE), ("I6", I6_EXCHANGE)]},
+    "root-bass": {"key": "C", "chords": [("I", I_OPEN), ("V", V_ROOT), ("I", I_OPEN)]},
+    "stepping-bass": {"key": "C", "chords": [("I", I_OPEN), ("V6", V6_STEP), ("I", I_OPEN)]},
+    "sixth-chord-doublings": {"key": "C", "connect": False, "chords": [
+        ("I6", I6_ROOT_DOUBLED), ("I6", I6_FIFTH_DOUBLED), ("I6", I6_THIRD_DOUBLED)]},
+    "three-motions": {"key": "C", "chords": [("I", I_OPEN), ("IV", IV_MOTION)]},
+    "march": {"key": "C", "chords": [("I", I_OPEN), ("IV", IV_MARCH)], "expect": {"SCH-PAR-5", "SCH-PAR-8"}},
+    "band-fix": {"key": "C", "chords": [("I", I_OPEN), ("IV", IV_BAND)]},
+    "phrase": {"key": "C", "chords": list(PHRASE)},
+    "six-four-alone": {"key": "C", "connect": False, "chords": [("I6/4", I64_PEDAL)]},
+    "six-four-over-v": {"key": "C", "chords": [("V", V_PEDAL), ("I6/4", I64_PEDAL), ("V", V_PEDAL)]},
+    "leap-into-six-four": {"key": "C", "chords": [("iii", III_LEAP), ("I6/4", I64_HELD), ("V", V_AFTER)],
+                           "expect": {"SCH-64-PREP"}},
+    "held-into-six-four": {"key": "C", "chords": [("iii6", III6_HELD), ("I6/4", I64_HELD), ("V", V_AFTER)]},
+}
 
 
-def _grand(scene):
-    staves = grand_staff()
-    scene.play(Write(staves["treble"].lines), Write(staves["bass"].lines))
-    scene.play(
-        Write(staves["treble"].clef("gClef")), Write(staves["bass"].clef("fClef"))
-    )
-    return staves
+def gap_label(staff: ChordStaff, bracket, text: str, color):
+    """An interval's name just above its bracket, kept in the gap between
+    the staves (the kit's interval() label would sit on staff lines when
+    the bracket lies inside the bass staff)."""
+    label = words(text, 30, color, weight="BOLD")
+    bass_top = staff.staves["bass"].get_top()[1]
+    treble_bottom = staff.staves["treble"].get_bottom()[1]
+    y = max(bracket.get_top()[1], bass_top) + 0.12 + label.get_height() / 2
+    y = min(y, treble_bottom - 0.12 - label.get_height() / 2)
+    return label.move_to(np.array([bracket.get_center()[0] + 0.1 + label.get_width() / 2, y, 0.0]))
 
 
-def _chord(scene, staves, pitches, x, label_text, sound=True, duration=1.2):
-    """Place, label and (optionally) sound one SATB chord.
-    Returns (heads, extras) — fade `extras` too when clearing the chord."""
-    heads, ledgers = place_satb(staves, pitches, x)
-    label = Text(label_text, font_size=26)
-    label.move_to(staves["bass"].point_for(x + 0.7, -6))
-    if sound:
-        add_pitches_sound(scene, list(pitches), duration=duration)
-    scene.play(
-        FadeIn(VGroup(ledgers, *heads.values()), lag_ratio=0.15, scale=0.8),
-        FadeIn(label),
-        run_time=0.9,
-    )
-    return heads, VGroup(ledgers, label)
-
-
-class TheSixthChord(Scene):
+class TheSixthChord(LessonScene):
     def construct(self):
-        # {[1]} Checkpoint: title
-        title = Text("The sixth chord", font_size=40).to_edge(UP)
-        self.play(Write(title))
-        staves = _grand(self)
+        # {[1]} Checkpoint: title; so far — the root in the bass
+        self.title(tag=True)
+        staff = ChordStaff([I_CLOSE, I6_EXCHANGE], width=9.5)
+        first = staff.numeral(0, "I")
+        staff.voice(0, "bass").set_color(HIGHLIGHT)
+        self.play(FadeIn(staff.frame), FadeIn(staff.chord(0)), FadeIn(first), run_time=0.5)
+        add_pitches_sound(self, list(I_CLOSE), duration=1.6)
+        self.caption("root")
 
-        # {[2]} Checkpoint: root position, then the third in the bass
-        root_heads, _ = _chord(self, staves, ("C3", "E4", "G4", "C5"), 6.0, "I")
-        self.wait(0.5)
-        six_heads, _ = _chord(self, staves, ("E3", "C4", "G4", "C5"), 13.0, "I6")
-        caption = Text(
-            "same tones — the third in the bass: mark it 6", font_size=26
-        )
-        caption.next_to(staves["bass"].lines, DOWN, buff=1.2)
-        self.play(
-            root_heads["C3"].animate.set_color(HIGHLIGHT),
-            six_heads["E3"].animate.set_color(HIGHLIGHT),
-            FadeIn(caption),
-        )
-        self.wait(1.2)
+        # {[2]} Checkpoint: bass and tenor trade tones — E down, C up
+        for voice in ("bass", "tenor"):
+            staff.voice(1, voice).set_color(BLUE)
+        staff.voice(0, "tenor").set_color(BLUE)
+        swaps = VGroup(staff.arrow(0, 1, "bass", color=BLUE), staff.arrow(0, 1, "tenor", color=BLUE))
+        self.play(FadeIn(staff.chord(1)), FadeIn(swaps), run_time=0.5)
+        self.say("swap")
+        play_chords(self, staff, seconds=1.4, last=1.8, voices=("bass", "tenor"))
+        self.settle(0.3)
 
-        # {[3]} Checkpoint: side by side, same harmony
-        add_chord_sequence_sound(
-            self,
-            [["C3", "E4", "G4", "C5"], ["E3", "C4", "G4", "C5"]],
-            chord_duration=1.2,
-        )
-        self.wait(2.6)
-        self.play(FadeOut(caption))
+        # {[3]} Checkpoint: a sixth above the bass — the sixth chord, I⁶
+        sixth = staff.interval(1, "bass", "tenor", None, color=HIGHLIGHT)
+        sixth.add(gap_label(staff, sixth, self.t("sixth"), HIGHLIGHT))
+        second = staff.numeral(1, "I", figures="6")
+        self.play(FadeIn(sixth), FadeIn(second), run_time=0.4)
+        add_pitches_sound(self, list(I6_EXCHANGE), duration=1.8)
+        self.caption("name")
 
-        # {[4]} Checkpoint: the bass walks — I, V6, I
-        walk = (
-            (("C3", "E4", "G4", "C5"), "I", 21.0),
-            (("B2", "D4", "G4", "G5"), "V6", 27.0),
-            (("C3", "C4", "E4", "G5"), "I", 33.0),
-        )
-        walk_heads = []
-        for pitches, label_text, x in walk:
-            heads, _ = _chord(self, staves, pitches, x, label_text, duration=1.0)
-            walk_heads.append(heads)
-        bass_arrows = VGroup(
-            *(
-                Arrow(
-                    walk_heads[i][walk[i][0][0]].get_center(),
-                    walk_heads[i + 1][walk[i + 1][0][0]].get_center(),
-                    buff=0.2,
-                    fill_color=BLUE,
-                )
-                for i in range(2)
-            )
-        )
-        walk_caption = Text(
-            "the bass slips to the leading tone and back", font_size=26, color=BLUE
-        )
-        walk_caption.next_to(staves["bass"].lines, DOWN, buff=1.2)
-        self.play(FadeIn(bass_arrows, lag_ratio=0.3), FadeIn(walk_caption))
-        add_chord_sequence_sound(
-            self, [list(p) for p, _, _ in walk], chord_duration=1.0
-        )
-        self.wait(3.2)
+        # {[4]} Checkpoint: the same three tones — only the bass has changed
+        self.say("same")
+        play_chords(self, staff, seconds=1.5, last=2.0)
+        self.settle(0.4)
 
-        # {[5]} Checkpoint: closing rule
-        self.play(FadeOut(walk_caption))
-        closing = Text("never double the bass of a sixth chord", font_size=28)
-        closing.next_to(staves["bass"].lines, DOWN, buff=1.2)
-        self.play(FadeIn(closing))
-        self.wait(1.5)
+        # {[5]} Checkpoint: remember
+        self.remember()
 
 
-# realize_phrase([1, 4, (1, 2), 5, 1], "C") — verified against the rules
-CADENCE = (
-    ("I", ("C3", "E4", "G4", "C5")),
-    ("IV", ("F3", "F4", "A4", "C5")),
-    ("I6/4", ("G3", "E4", "G4", "C5")),
-    ("V", ("G3", "D4", "G4", "B4")),
-    ("I", ("C3", "E4", "G4", "C5")),
-)
-CADENCE_X = (6.0, 13.0, 20.0, 27.0, 33.0)
-
-
-class SixFourCadence(Scene):
+class ASingingBass(LessonScene):
     def construct(self):
-        # {[1]} Checkpoint: title
-        title = Text("The six-four chord", font_size=40).to_edge(UP)
-        self.play(Write(title))
-        staves = _grand(self)
+        # {[1]} Checkpoint: title; roots in the bass — the bass leaps
+        self.title(tag=True)
+        staff = ChordStaff([I_OPEN, V_ROOT, I_OPEN], width=10.5)
+        leaps = VGroup(*(staff.arrow(i, i + 1, "bass", color=ORANGE) for i in (0, 1)))
+        self.play(FadeIn(staff), FadeIn(staff.numerals(["I", "V", "I"])), FadeIn(leaps), run_time=0.5)
+        self.say("leaps")
+        play_voice(self, staff, "bass", seconds=0.9)
+        play_chords(self, staff, seconds=1.1, last=1.5)
+        self.settle(0.3)
+        self.clear_stage()
 
-        # {[2]} Checkpoint: the fifth in the bass, doubled
-        alone, alone_extras = _chord(self, staves, ("G3", "E4", "G4", "C5"), 20.0, "I6/4")
-        caption = Text(
-            "the fifth in the bass — unstable, so its bass is doubled",
-            font_size=26,
-            color=HIGHLIGHT,
-        )
-        caption.next_to(staves["bass"].lines, DOWN, buff=1.2)
-        self.play(
-            alone["G3"].animate.set_color(HIGHLIGHT),
-            alone["G4"].animate.set_color(HIGHLIGHT),
-            FadeIn(caption),
-        )
-        self.wait(1.5)
-        self.play(
-            FadeOut(VGroup(*alone.values())), FadeOut(alone_extras), FadeOut(caption)
-        )
+        # {[2]} Checkpoint: V as a sixth chord — the bass steps C, B, C
+        staff = ChordStaff([I_OPEN, V6_STEP, I_OPEN], width=10.5)
+        steps = VGroup(*(staff.arrow(i, i + 1, "bass", color=GREEN) for i in (0, 1)))
+        for i in range(3):
+            staff.voice(i, "bass").set_color(GREEN)
+        numerals = staff.numerals(["I", ("V", "6"), "I"])
+        self.play(FadeIn(staff), FadeIn(numerals), FadeIn(steps), run_time=0.5)
+        self.say("steps")
+        play_voice(self, staff, "bass", seconds=0.9)
+        play_chords(self, staff, seconds=1.1, last=1.5)
+        self.settle(0.3)
 
-        # {[3]} Checkpoint: the cadence, chord by chord
-        chords = {}
-        for (label_text, pitches), x in zip(CADENCE, CADENCE_X):
-            chords[x], _ = _chord(self, staves, pitches, x, label_text, duration=1.0)
-        self.wait(0.5)
+        # {[3]} Checkpoint: the bass becomes a melody
+        self.say("melody")
+        play_voice(self, staff, "bass", seconds=0.8)
+        play_voice(self, staff, "soprano", seconds=0.8)
+        self.settle(0.3)
 
-        # {[4]} Checkpoint: the bass steps in and stands still
-        bass_caption = Text(
-            "the bass steps to G — and stays for V", font_size=26, color=HIGHLIGHT
-        )
-        bass_caption.next_to(staves["bass"].lines, DOWN, buff=1.2)
-        step_arrow = Arrow(
-            chords[13.0]["F3"].get_center(),
-            chords[20.0]["G3"].get_center(),
-            buff=0.2,
-            fill_color=HIGHLIGHT,
-        )
-        stay_arrow = Arrow(
-            chords[20.0]["G3"].get_center(),
-            chords[27.0]["G3"].get_center(),
-            buff=0.2,
-            fill_color=HIGHLIGHT,
-        )
-        self.play(
-            chords[20.0]["G3"].animate.set_color(HIGHLIGHT),
-            chords[27.0]["G3"].animate.set_color(HIGHLIGHT),
-            FadeIn(step_arrow),
-            FadeIn(stay_arrow),
-            FadeIn(bass_caption),
-        )
-        self.wait(1.2)
+        # {[4]} Checkpoint: first and last chords stay in root position
+        for i in (0, 2):
+            staff.chord(i).set_color(HIGHLIGHT)
+            numerals[i].set_color(HIGHLIGHT)
+        self.say("ends")
+        play_chords(self, staff, seconds=1.1, last=1.8)
+        self.settle(0.4)
 
-        # {[5]} Checkpoint: the upper voices settle into V
-        self.play(FadeOut(bass_caption))
-        settle_caption = Text(
-            "over the standing bass: C falls to B, E falls to D", font_size=26, color=BLUE
-        )
-        settle_caption.next_to(staves["bass"].lines, DOWN, buff=1.2)
-        settle_arrows = VGroup(
-            Arrow(
-                chords[20.0]["C5"].get_center(),
-                chords[27.0]["B4"].get_center(),
-                buff=0.2,
-                fill_color=BLUE,
-            ),
-            Arrow(
-                chords[20.0]["E4"].get_center(),
-                chords[27.0]["D4"].get_center(),
-                buff=0.2,
-                fill_color=BLUE,
-            ),
-        )
-        add_chord_sequence_sound(
-            self,
-            [list(CADENCE[2][1]), list(CADENCE[3][1])],
-            chord_duration=1.2,
-        )
-        self.play(
-            chords[27.0]["B4"].animate.set_color(BLUE),
-            chords[27.0]["D4"].animate.set_color(BLUE),
-            FadeIn(settle_arrows, lag_ratio=0.3),
-            FadeIn(settle_caption),
-        )
-        self.wait(1.5)
-
-        # {[6]} Checkpoint: the whole close
-        self.play(FadeOut(settle_caption))
-        closing = Text("the six-four announces the cadence", font_size=28)
-        closing.next_to(staves["bass"].lines, DOWN, buff=1.2)
-        add_chord_sequence_sound(
-            self, [list(p) for _, p in CADENCE], chord_duration=1.0
-        )
-        self.play(FadeIn(closing))
-        self.wait(4.5)
+        # {[5]} Checkpoint: remember
+        self.remember()
 
 
-# realize_phrase([1, (5, 1), (1, 1)], "C") — one chain covers cases 2 and 3
-CHAIN = (
-    ("I", ("C3", "E4", "G4", "C5")),
-    ("V6", ("B2", "D4", "G4", "D5")),
-    ("I6", ("E3", "C4", "G4", "G5")),
-)
-BAD_IV6 = ("A2", "C4", "F4", "A4")  # doubled bass, outer voices land in octaves
-
-
-class ConnectingSixthChords(Scene):
+class DoublingTheSixthChord(LessonScene):
     def construct(self):
-        # {[1]} Checkpoint: title
-        title = Text("Connecting sixth chords", font_size=40).to_edge(UP)
-        self.play(Write(title))
-        staves = _grand(self)
+        # {[1]} Checkpoint: title; double the root ...
+        self.title(tag=True)
+        staff = ChordStaff([I6_ROOT_DOUBLED, I6_FIFTH_DOUBLED, I6_THIRD_DOUBLED])
+        numerals = staff.numerals([("I", "6")] * 3)
+        self.play(FadeIn(staff.frame), run_time=0.4)
 
-        # {[2]} Checkpoint: the laws are the old ones, plus one duty
-        checklist = VGroup(
-            Text("band stays — shortest way — no open parallels", font_size=24),
-            Text("new: choose the doubling — never the bass tone", font_size=24, color=HIGHLIGHT),
-        ).arrange(DOWN, buff=0.25)
-        checklist.next_to(staves["bass"].lines, DOWN, buff=1.1)
-        self.play(FadeIn(checklist))
-        self.wait(1.2)
-        self.play(FadeOut(checklist))
+        def show(i, key, color, doubled, verdict):
+            self.play(FadeIn(staff.chord(i)), FadeIn(numerals[i]), run_time=0.4)
+            for voice in doubled:
+                staff.voice(i, voice).set_color(color)
+            self.play(FadeIn(staff.above(i, self.t(verdict), color=color)), run_time=0.3)
+            add_pitches_sound(self, list(staff.chords[i]), duration=1.7)
+            self.caption(key)
 
-        # {[3]} Checkpoint: case 1 — the same chord changes position
-        case1_caption = Text(
-            "same chord, new position: bass leaps, tenor restores the double",
-            font_size=24,
-        )
-        case1_caption.next_to(staves["bass"].lines, DOWN, buff=1.1)
-        c1_a, c1_a_extras = _chord(self, staves, ("C3", "E4", "G4", "C5"), 5.0, "I", duration=1.0)
-        c1_b, c1_b_extras = _chord(self, staves, ("E3", "C4", "G4", "C5"), 11.0, "I6", duration=1.0)
-        case1_arrows = VGroup(
-            Arrow(c1_a["C3"].get_center(), c1_b["E3"].get_center(), buff=0.2, fill_color=HIGHLIGHT),
-            Arrow(c1_a["E4"].get_center(), c1_b["C4"].get_center(), buff=0.2, fill_color=BLUE),
-        )
-        self.play(FadeIn(case1_arrows, lag_ratio=0.3), FadeIn(case1_caption))
-        add_chord_sequence_sound(
-            self, [["C3", "E4", "G4", "C5"], ["E3", "C4", "G4", "C5"]], chord_duration=1.1
-        )
-        self.wait(2.4)
-        self.play(FadeOut(case1_caption))
+        show(0, "root", GREEN, ("tenor", "soprano"), "good")
 
-        # {[4]} Checkpoint: case 2 — triad to a sixth chord of another degree
-        case2_caption = Text(
-            "another degree: hold the band, step the rest", font_size=24, color=BLUE
-        )
-        case2_caption.next_to(staves["bass"].lines, DOWN, buff=1.1)
-        chain_heads = []
-        chain_extras = VGroup()
-        for (label_text, pitches), x in zip(CHAIN, (19.0, 25.0, 31.0)):
-            heads, extras = _chord(self, staves, pitches, x, label_text, sound=False)
-            chain_heads.append(heads)
-            chain_extras.add(extras)
-        add_chord_sequence_sound(
-            self, [list(CHAIN[0][1]), list(CHAIN[1][1])], chord_duration=1.1
-        )
-        case2_marks = VGroup(
-            Arrow(chain_heads[0]["G4"].get_center(), chain_heads[1]["G4"].get_center(), buff=0.2, fill_color=HIGHLIGHT),
-            Arrow(chain_heads[0]["E4"].get_center(), chain_heads[1]["D4"].get_center(), buff=0.2, fill_color=BLUE),
-            Arrow(chain_heads[0]["C5"].get_center(), chain_heads[1]["D5"].get_center(), buff=0.2, fill_color=BLUE),
-        )
-        self.play(FadeIn(case2_marks, lag_ratio=0.2), FadeIn(case2_caption))
-        self.wait(2.0)
-        self.play(FadeOut(case2_caption))
+        # {[2]} Checkpoint: ... or the fifth
+        show(1, "fifth", GREEN, ("tenor", "soprano"), "good")
 
-        # {[5]} Checkpoint: case 3 — sixth chord to sixth chord
-        case3_caption = Text(
-            "sixth to sixth: same laws — the bass walks its own melody",
-            font_size=24,
-        )
-        case3_caption.next_to(staves["bass"].lines, DOWN, buff=1.1)
-        case3_marks = VGroup(
-            Arrow(chain_heads[1]["G4"].get_center(), chain_heads[2]["G4"].get_center(), buff=0.2, fill_color=HIGHLIGHT),
-            Arrow(chain_heads[1]["D4"].get_center(), chain_heads[2]["C4"].get_center(), buff=0.2, fill_color=BLUE),
-            Arrow(chain_heads[1]["B2"].get_center(), chain_heads[2]["E3"].get_center(), buff=0.2, fill_color=BLUE),
-        )
-        add_chord_sequence_sound(
-            self, [list(CHAIN[1][1]), list(CHAIN[2][1])], chord_duration=1.1
-        )
-        self.play(FadeIn(case3_marks, lag_ratio=0.2), FadeIn(case3_caption))
-        self.wait(2.0)
+        # {[3]} Checkpoint: not the bass tone — it already stands out
+        show(2, "third", RED, ("bass", "soprano"), "avoid")
 
-        # {[6]} Checkpoint: the trap — a doubled bass invites octaves
-        fade_targets = [
-            case1_arrows,
-            case2_marks,
-            case3_marks,
-            case3_caption,
-            c1_a_extras,
-            c1_b_extras,
-            chain_extras,
-        ]
-        for heads in (c1_a, c1_b, *chain_heads):
-            fade_targets.extend(heads.values())
-        self.play(*(FadeOut(m) for m in fade_targets))
-        trap_i, _ = _chord(self, staves, ("C3", "E4", "G4", "C5"), 12.0, "I", sound=False)
-        trap_heads, trap_ledgers = place_satb(staves, BAD_IV6, 20.0)
-        trap_label = Text("not this", font_size=24, color=RED)
-        trap_label.move_to(staves["bass"].point_for(20.6, -6))
-        for head in trap_heads.values():
-            head.set_color(RED)
-        trap_arrows = VGroup(
-            Arrow(trap_i["C3"].get_center(), trap_heads["A2"].get_center(), buff=0.2, fill_color=RED),
-            Arrow(trap_i["C5"].get_center(), trap_heads["A4"].get_center(), buff=0.2, fill_color=RED),
-        )
-        trap_caption = Text(
-            "the bass tone doubled — and the outer voices land in octaves",
-            font_size=24,
-            color=RED,
-        )
-        trap_caption.next_to(staves["bass"].lines, DOWN, buff=1.1)
-        add_chord_sequence_sound(
-            self, [["C3", "E4", "G4", "C5"], list(BAD_IV6)], chord_duration=1.1
-        )
-        self.play(
-            FadeIn(VGroup(trap_ledgers, *trap_heads.values()), lag_ratio=0.15),
-            FadeIn(trap_arrows, lag_ratio=0.3),
-            FadeIn(trap_label),
-            FadeIn(trap_caption),
-        )
-        self.wait(2.0)
+        # {[4]} Checkpoint: remember
+        self.remember()
 
-        # {[7]} Checkpoint: closing rule
-        self.play(FadeOut(trap_caption))
-        closing = Text(
-            "same laws, freer bass — give the double to the root or fifth",
-            font_size=26,
-        )
-        closing.next_to(staves["bass"].lines, DOWN, buff=1.1)
-        self.play(FadeIn(closing))
-        self.wait(1.5)
+
+class ThreeKindsOfMotion(LessonScene):
+    def construct(self):
+        # {[1]} Checkpoint: title; one connection, I to IV
+        self.title(tag=True)
+        staff = ChordStaff([I_OPEN, IV_MOTION], width=9.5)
+        self.play(FadeIn(staff), FadeIn(staff.numerals(["I", "IV"])), run_time=0.5)
+        self.say("connection")
+        play_chords(self, staff, seconds=1.4, last=1.8)
+        self.settle(0.3)
+
+        def pair(upper, mark, color, key):
+            for i in (0, 1):
+                staff.voice(i, upper).set_color(color)
+                staff.voice(i, "bass" if upper != "tenor" else "alto").set_color(color)
+            self.play(FadeIn(mark), run_time=0.4)
+            self.say(key)
+            voices = (upper, "bass") if upper != "tenor" else ("tenor", "alto")
+            play_chords(self, staff, seconds=1.4, last=1.8, voices=voices, color=HIGHLIGHT)
+            self.settle(0.3)
+            self.play(FadeOut(mark), run_time=0.3)
+            for i in range(2):
+                staff.restore(i)
+
+        # {[2]} Checkpoint: soprano and bass — oblique motion
+        pair("soprano", VGroup(staff.tie(0, "soprano", color=BLUE), staff.arrow(0, 1, "bass", color=BLUE)), BLUE, "oblique")
+
+        # {[3]} Checkpoint: alto and bass — contrary motion
+        pair("alto", VGroup(staff.arrow(0, 1, "alto", color=GREEN), staff.arrow(0, 1, "bass", color=GREEN)), GREEN, "contrary")
+
+        # {[4]} Checkpoint: tenor and alto — parallel motion
+        pair("tenor", VGroup(staff.arrow(0, 1, "tenor", color=ORANGE), staff.arrow(0, 1, "alto", color=ORANGE)), ORANGE, "parallel")
+
+        # {[5]} Checkpoint: all three at once
+        marks = VGroup(staff.tie(0, "soprano", color=BLUE), staff.arrow(0, 1, "bass", color=GREEN),
+                       staff.arrow(0, 1, "alto", color=ORANGE), staff.arrow(0, 1, "tenor", color=ORANGE))
+        self.play(FadeIn(marks), run_time=0.4)
+        self.say("all")
+        play_chords(self, staff, seconds=1.4, last=2.0)
+        self.settle(0.4)
+
+        # {[6]} Checkpoint: remember
+        self.remember()
+
+
+class OpenParallels(LessonScene):
+    def construct(self):
+        # {[1]} Checkpoint: title; I to IV, every voice climbing a fourth
+        self.title(tag=True)
+        staff = ChordStaff([I_OPEN, IV_MARCH], width=9.5)
+        climbs = VGroup(*(staff.arrow(0, 1, v, color=RED) for v in ("bass", "tenor", "alto", "soprano")))
+        self.play(FadeIn(staff), FadeIn(staff.numerals(["I", "IV"])), FadeIn(climbs), run_time=0.5)
+        self.say("march")
+        play_chords(self, staff, seconds=1.4, last=1.8, color=RED)
+        self.settle(0.3)
+        self.play(FadeOut(climbs), run_time=0.3)
+
+        # {[2]} Checkpoint: bass and tenor — fifth to fifth
+        fifths = VGroup(*(staff.interval(i, "bass", "tenor", None, color=RED) for i in (0, 1)))
+        fifths.add(*(gap_label(staff, fifths[i], self.t("fifth"), RED) for i in (0, 1)))
+        self.play(FadeIn(fifths), run_time=0.4)
+        self.say("fifths")
+        play_chords(self, staff, seconds=1.4, last=1.8, voices=("bass", "tenor"), color=RED)
+        self.settle(0.3)
+
+        # {[3]} Checkpoint: bass and soprano — octave to octave
+        octaves = VGroup(*(staff.interval(i, "bass", "soprano", self.t("octave"), color=RED, side=-1) for i in (0, 1)))
+        self.play(FadeIn(octaves), run_time=0.4)
+        self.say("octaves")
+        play_chords(self, staff, seconds=1.4, last=1.8, voices=("bass", "soprano"), color=RED)
+        self.settle(0.3)
+
+        # {[4]} Checkpoint: the rule — avoid them completely while learning
+        self.caption("rule", color=RED, extra=0.4)
+        self.clear_stage()
+
+        # {[5]} Checkpoint: the fix — the band and the shortest way
+        fix = ChordStaff([I_OPEN, IV_BAND], width=9.5)
+        for i in (0, 1):
+            fix.voice(i, "soprano").set_color(GREEN)
+        marks = VGroup(fix.tie(0, "soprano", color=GREEN), *(fix.arrow(0, 1, v, color=GREEN) for v in ("tenor", "alto")))
+        self.play(FadeIn(fix), FadeIn(fix.numerals(["I", "IV"])), FadeIn(marks), run_time=0.5)
+        self.say("fix")
+        play_chords(self, fix, seconds=1.5, last=2.0, color=GREEN)
+        self.settle(0.4)
+
+        # {[6]} Checkpoint: remember
+        self.remember()
+
+
+class PhraseWithSixthChords(LessonScene):
+    def construct(self):
+        # {[1]} Checkpoint: title; I, IV⁶, ii, V⁶, I
+        self.title(tag=True)
+        staff = ChordStaff([c for _, c in PHRASE])
+        numerals = staff.numerals(["I", ("IV", "6"), "ii", ("V", "6"), "I"])
+        for i in (1, 3):
+            numerals[i].set_color(BLUE)
+        self.play(FadeIn(staff), FadeIn(numerals), run_time=0.5)
+        self.say("phrase")
+        play_chords(self, staff, seconds=1.1, last=1.6)
+        self.settle(0.3)
+
+        # {[2]} Checkpoint: the bass line — C, A, D, B, C
+        for i in range(5):
+            staff.voice(i, "bass").set_color(BLUE)
+        line = VGroup(*(staff.connect(i, i + 1, "bass", color=BLUE, width=4) for i in range(4)))
+        self.play(FadeIn(line), run_time=0.4)
+        self.say("bass")
+        play_voice(self, staff, "bass", seconds=0.8)
+        self.settle(0.3)
+
+        # {[3]} Checkpoint: the band stays where it can
+        bands = VGroup(staff.tie(0, "soprano", color=GREEN), staff.tie(1, "alto", color=GREEN),
+                       staff.tie(2, "tenor", color=GREEN), staff.tie(3, "alto", color=GREEN))
+        for i, v in ((0, "soprano"), (1, "soprano"), (1, "alto"), (2, "alto"), (2, "tenor"), (3, "tenor"), (3, "alto"), (4, "alto")):
+            staff.voice(i, v).set_color(GREEN)
+        self.play(FadeIn(bands), run_time=0.4)
+        self.say("laws")
+        play_chords(self, staff, seconds=1.1, last=1.4)
+        self.settle(0.3)
+
+        # {[4]} Checkpoint: the other voices take the shortest way
+        moves = VGroup(*(staff.arrow(i, i + 1, v, color=HIGHLIGHT) for i, v in
+                         ((0, "tenor"), (0, "alto"), (1, "tenor"), (1, "soprano"),
+                          (2, "alto"), (2, "soprano"), (3, "tenor"), (3, "soprano"))))
+        self.play(FadeIn(moves), run_time=0.4)
+        self.say("nearest")
+        play_voice(self, staff, "soprano", seconds=0.8)
+        self.settle(0.3)
+
+        # {[5]} Checkpoint: first and last — I in root position
+        for i in (0, 4):
+            numerals[i].set_color(HIGHLIGHT)
+        self.say("ends")
+        play_chords(self, staff, seconds=1.1, last=2.0)
+        self.settle(0.3)
+
+        # {[6]} Checkpoint: remember
+        self.remember()
+
+
+class TheSixFourChord(LessonScene):
+    def construct(self):
+        # {[1]} Checkpoint: title; the fifth in the bass
+        self.title(tag=True)
+        # the six-four alone: shown after I it would sound like a leap into
+        # its bass, the very thing the next lesson forbids
+        staff = ChordStaff([I64_PEDAL], width=8.0)
+        staff.voice(0, "bass").set_color(HIGHLIGHT)
+        self.play(FadeIn(staff.frame), run_time=0.4)
+        self.play(FadeIn(staff.chord(0), shift=DOWN * 0.1), run_time=0.4)
+        add_pitches_sound(self, list(I64_PEDAL), duration=1.8)
+        self.caption("fifth")
+
+        # {[2]} Checkpoint: a sixth and a fourth above the bass — I⁶₄
+        figures = staff.figures(0, "6 4", color=HIGHLIGHT)
+        # brackets only: the stacked figures under the bass carry the digits
+        marks = VGroup(staff.interval(0, "bass", "tenor", None, color=HIGHLIGHT),
+                       staff.interval(0, "bass", "soprano", None, color=HIGHLIGHT, side=-1))
+        self.play(FadeIn(marks), FadeIn(figures), run_time=0.4)
+        self.caption("name")
+
+        # {[3]} Checkpoint: unsettled — its bass wants to be a root
+        self.say("unsettled")
+        add_pitches_sound(self, list(I64_PEDAL), duration=2.4)
+        self.wait(2.5)
+        self.settle(0.3)
+        self.clear_stage()
+
+        # {[4]} Checkpoint: it leans on V, over the same bass
+        lean = ChordStaff([V_PEDAL, I64_PEDAL, V_PEDAL])
+        numerals = lean.numerals(["V", ("I", "6 4"), "V"])
+        holds = VGroup(lean.tie(0, "bass", color=HIGHLIGHT), lean.tie(1, "bass", color=HIGHLIGHT))
+        for i in range(3):
+            lean.voice(i, "bass").set_color(HIGHLIGHT)
+        self.play(FadeIn(lean), FadeIn(numerals), FadeIn(holds), run_time=0.5)
+        self.say("leans")
+        play_chords(self, lean, seconds=1.4, last=2.0)
+        self.settle(0.3)
+
+        # {[5]} Checkpoint: treat it with care — its bass G doubled
+        lean.voice(1, "alto").set_color(GREEN)
+        lean.voice(1, "bass").set_color(GREEN)
+        self.say("doubled")
+        add_pitches_sound(self, list(I64_PEDAL), duration=2.0)
+        self.wait(2.1)
+        self.settle(0.4)
+
+        # {[6]} Checkpoint: remember
+        self.remember()
+
+
+class SixFourBass(LessonScene):
+    def construct(self):
+        # {[1]} Checkpoint: title; the wrong way — the bass leaps into the six-four
+        self.title(tag=True)
+        wrong = ChordStaff([III_LEAP, I64_HELD, V_AFTER])
+        leap = wrong.arrow(0, 1, "bass", color=RED)
+        wrong.voice(1, "bass").set_color(RED)
+        label = wrong.above(1, self.t("leap"), color=RED, size=30)
+        self.play(FadeIn(wrong), FadeIn(wrong.numerals(["iii", ("I", "6 4"), "V"])), FadeIn(leap), FadeIn(label), run_time=0.5)
+        self.say("wrong")
+        play_voice(self, wrong, "bass", seconds=0.9)
+        play_chords(self, wrong, seconds=1.2, last=1.6, color=RED)
+        self.settle(0.3)
+        self.clear_stage()
+
+        # {[2]} Checkpoint: better — the bass G is already there and stays
+        right = ChordStaff([III6_HELD, I64_HELD, V_AFTER])
+        numerals = right.numerals([("iii", "6"), ("I", "6 4"), "V"])
+        for i in range(3):
+            right.voice(i, "bass").set_color(GREEN)
+        self.play(FadeIn(right.frame), FadeIn(right.chord(0)), FadeIn(right.chord(1)),
+                  FadeIn(numerals[0]), FadeIn(numerals[1]), FadeIn(right.tie(0, "bass", color=GREEN)), run_time=0.5)
+        self.say("held")
+        play_chords(self, right, order=[0, 1], seconds=1.3, last=1.6)
+        self.settle(0.3)
+
+        # {[3]} Checkpoint: ... and stays again into V
+        self.play(FadeIn(right.chord(2)), FadeIn(numerals[2]), FadeIn(right.tie(1, "bass", color=GREEN)), run_time=0.4)
+        self.say("after")
+        play_chords(self, right, seconds=1.2, last=1.8)
+        self.settle(0.3)
+
+        # {[4]} Checkpoint: the rule — hold it, or reach it by step
+        self.say("rule")
+        play_voice(self, right, "bass", seconds=0.9)
+        self.settle(0.6)
+
+        # {[5]} Checkpoint: remember
+        self.remember()

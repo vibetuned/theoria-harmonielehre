@@ -1,25 +1,21 @@
-# The harmonic band and the shortest way
+# The harmonic band
 
-**Source**: Harmonielehre, 3rd ed. (1922), ch. IV, pp. 43–47; "Gesetz des
-nächsten Weges" p. 44. Original English prose — do not quote the Carter
-translation.
+**Source**: Schoenberg, Harmonielehre, 3rd ed. (Vienna: Universal-Edition,
+1922), ch. IV, section "Verbindung der tonalen Haupt- und Nebendreiklänge",
+pp. 44–47 (Notenbeispiel 8). Original prose.
 
-Two triads often share a tone. Schoenberg calls a shared tone the **harmonic
-band** (harmonisches Band): it ties the two chords together, and in our first
-exercises it stays where it is — the voice that has it keeps it.
+Many pairs of triads share a tone: I and IV both contain C, I and V both
+contain G. When we connect such chords, the shared tone stays in the voice
+that already has it — it is simply held. Schoenberg calls this held tone
+the **harmonic band** (*harmonisches Band*): it ties the two chords
+together, and the ear hears the second chord grow out of the first. He
+asks the pupil to mark it with a tie.
 
-The other voices obey the **law of the shortest way**: each moves to the
-nearest available chord tone, and a voice moves only when it must. Nothing
-leaps that can step; nothing steps that can stay.
+## On screen (video: HarmonicBand)
 
-## Narration (video: HarmonicBand)
-
-1. Here are the triads on I and on IV in C major. They share one tone: C.
-2. That shared tone is the harmonic band. When we connect the chords, the
-   band stays in the same voice.
-3. Every other voice takes the shortest way to its new chord tone —
-   E steps to F, G steps to A. Three voices, three small motions, one
-   smooth connection.
-4. Which chords can we join this way? I shares a tone with III, IV, V and
-   VI — but not with its neighbours II and VII. Degrees a second apart
-   share nothing; their connection comes later.
+- title: The harmonic band
+- share: I and IV share one tone: C.
+- stays: Keep it in the same voice, tied over: the harmonic band.
+- hear: Listen: the band holds still while the chord changes around it.
+- v: I and V share G. This time the band is in the tenor.
+- remember: When two chords share a tone, hold it in the same voice: the harmonic band.

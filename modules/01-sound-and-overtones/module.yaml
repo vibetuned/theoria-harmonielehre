@@ -5,9 +5,19 @@ book:
   pages: "14-23"
 
 lessons:
-  - id: overtones
-    scene: OvertoneSeries
-    content: content/en/overtones.md
+  # short videos, one idea each (on-screen text: content/<lang>/<id>.md)
+  - id: tone-is-a-chord
+    scene: ToneIsAChord
+    content: content/en/tone-is-a-chord.md
+  - id: near-and-far
+    scene: NearAndFar
+    content: content/en/near-and-far.md
+  - id: between-two-fifths
+    scene: BetweenTwoFifths
+    content: content/en/between-two-fifths.md
+  - id: scale-from-overtones
+    scene: ScaleFromOvertones
+    content: content/en/scale-from-overtones.md
 
 # The book has no formal pupil exercises before ch. IV; these two drill the
 # module's concepts directly (series spelling, fifth kinship).

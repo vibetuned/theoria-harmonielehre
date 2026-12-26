@@ -5,15 +5,25 @@ book:
   pages: "99-115"
 
 lessons:
+  # short videos, one idea each (on-screen text: content/<lang>/<id>.md)
   - id: seventh-chord
     scene: TheSeventhChord
     content: content/en/seventh-chord.md
+  - id: preparing-the-seventh
+    scene: PreparingTheSeventh
+    content: content/en/preparing-the-seventh.md
+  - id: resolving-the-seventh
+    scene: ResolvingTheSeventh
+    content: content/en/resolving-the-seventh.md
   - id: seventh-inversions
     scene: SeventhInversions
     content: content/en/seventh-inversions.md
-  - id: connecting-sevenths
-    scene: ConnectingSevenths
-    content: content/en/connecting-sevenths.md
+  - id: two-chord
+    scene: TheTwoChord
+    content: content/en/two-chord.md
+  - id: chain-of-sevenths
+    scene: ChainOfSevenths
+    content: content/en/chain-of-sevenths.md
 
 exercises:
   - type: seventh-resolution

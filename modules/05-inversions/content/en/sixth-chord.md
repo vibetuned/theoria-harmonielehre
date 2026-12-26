@@ -1,23 +1,23 @@
 # The sixth chord
 
-**Source**: Harmonielehre, 3rd ed. (1922), ch. IV pp. 62–72 (Der Sextakkord)
-and pp. 87–92 (connections with sixth chords). Original English prose.
+**Source**: Schoenberg, Harmonielehre, 3rd ed. (Vienna: Universal-Edition,
+1922), ch. IV, section "Die Umkehrungen der Dreiklänge", pp. 62–66
+(Notenbeispiel 14), and p. 88 (Vertauschung). Original prose.
 
-A chord does not have to stand on its root. Put the **third** in the bass and
-the same three tones become a **sixth chord** — named for the interval of a
-sixth now standing above the bass. Nothing about the chord's identity changes;
-what changes is the bass line, which gains freedom of melody.
+So far the bass always sang the root. Now the **third** goes into the
+bass. The three tones are the same and so is the chord — I stays I — but
+above the new bass the root now lies a **sixth** higher, so the chord is
+called the **sixth chord** (*Sextakkord*, strictly the third-sixth chord)
+and written I⁶. Moving from a chord to its own inversion, two voices simply
+trade their tones; Schoenberg calls this an exchange (*Vertauschung*): the
+harmony stands still, only the lines move.
 
-One habit to keep: do not double the bass tone of a sixth chord. It is the
-third of the harmony, and doubling it adds nothing — double the root, or if
-need be the fifth.
+## On screen (video: TheSixthChord)
 
-## Narration (video: TheSixthChord)
-
-1. So far every chord has stood on its root.
-2. The same three tones, rearranged: the third in the bass. This is the
-   sixth chord — we write it with a 6.
-3. Hear them side by side: the same harmony, but the bass has moved.
-4. In a phrase, sixth chords let the bass walk in steps: I, V6, I — the
-   bass slips down to the leading tone and back.
-5. One habit: never double the bass of the sixth chord. Double the root.
+- title: The sixth chord
+- root: So far every chord stood on its root: C in the bass.
+- swap: Now bass and tenor trade tones: E goes down to the bass, C goes up.
+- sixth: sixth
+- name: Above the new bass the root lies a sixth higher: a sixth chord, I⁶.
+- same: Same three tones, same chord. Only the bass has changed.
+- remember: Third in the bass: the sixth chord, I⁶. The same chord over a new bass.

@@ -1,19 +1,20 @@
-# The flat six
+# The flat six: reached by half steps
 
-**Source**: Harmonielehre, 3rd ed. (1922), ch. XIII pp. 270–287. Original
-English prose.
+**Source**: Harmonielehre, 3rd ed. (1922), ch. XIII ("Beziehungen zur Moll-Unterdominante"), pp. 277–278. Original prose.
 
-Borrow further and a whole new chord arrives: **♭VI**, a major triad on the
-lowered sixth degree (A♭–C–E♭ in C major). It carries *two* borrowed
-tones, and both keep their falling tendencies. It moves naturally into the
-minor subdominant, or steps its bass down into the cadential six-four —
-the darkened road to the same close.
+Another chord from F minor's world is A♭ major, ♭VI in C major. It is far
+away — two borrowed tones — yet it sounds natural, because the chromatic
+scale connects it: C stays, E sinks to E♭, G rises to A♭. Schoenberg
+calls the chromatic scale the great connector of distant relatives: its
+melodic force "hilft verbinden, was entfernter verwandt ist". Both
+borrowed tones then fall again on the way to the cadence.
 
-## Narration (video: TheFlatSix)
+## On screen (video: TheFlatSix)
 
-1. Borrow further: a whole chord on the lowered sixth — flat VI.
-2. Two borrowed tones, both falling. The darkened road.
-3. From flat VI through iv, or straight into the six-four: the same
-   cadence, in shadow.
-4. And keep this chord in mind: it looks toward the flat keys — a door we
-   will use for the long journeys.
+- title: The flat six: reached by half steps
+- steps: C stays. E sinks to E♭, G rises to A♭.
+- flat-six: The result is A♭ major: ♭VI, with two borrowed tones.
+- connect: Half steps connect what is far apart.
+- fall: Then both borrowed tones fall: E♭ to C, A♭ to G.
+- hear: The cadence passes through the shadow and comes out in C.
+- remember: ♭VI comes from the minor key's world. Reach it by half steps, and let its borrowed tones fall.

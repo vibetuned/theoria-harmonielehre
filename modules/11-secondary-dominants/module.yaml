@@ -5,12 +5,25 @@ book:
   pages: "213-252"
 
 lessons:
+  # short videos, one idea each (on-screen text: content/<lang>/<id>.md)
   - id: secondary-dominants
     scene: SecondaryDominants
     content: content/en/secondary-dominants.md
+  - id: where-they-stand
+    scene: WhereTheyStand
+    content: content/en/where-they-stand.md
+  - id: secondary-seventh
+    scene: SecondaryDominantSeventh
+    content: content/en/secondary-seventh.md
   - id: diminished-seventh
     scene: DiminishedSeventh
     content: content/en/diminished-seventh.md
+  - id: dim7-resolution
+    scene: DiminishedSeventhResolves
+    content: content/en/dim7-resolution.md
+  - id: one-sound-four-keys
+    scene: OneSoundFourKeys
+    content: content/en/one-sound-four-keys.md
   - id: meter-and-harmony
     scene: MeterAndHarmony
     content: content/en/meter-and-harmony.md

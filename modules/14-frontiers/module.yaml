@@ -2,18 +2,34 @@ slug: 14-frontiers
 title: "At the frontiers of tonality: augmented and vagrant chords"
 book:
   chapters: ["XIV"]
-  pages: "288-341"
+  pages: "288-320"
 
 lessons:
+  # short videos, one idea each (on-screen text: content/<lang>/<id>.md)
   - id: augmented-triad
     scene: TheAugmentedTriad
     content: content/en/augmented-triad.md
-  - id: augmented-sixth
-    scene: TheAugmentedSixth
-    content: content/en/augmented-sixth.md
-  - id: vagrant-connections
-    scene: VagrantConnections
-    content: content/en/vagrant-connections.md
+  - id: raised-fifth
+    scene: TheRaisedFifthRises
+    content: content/en/raised-fifth.md
+  - id: italian-sixth
+    scene: TheItalianSixth
+    content: content/en/italian-sixth.md
+  - id: aug6-origin
+    scene: WhereTheSixthComesFrom
+    content: content/en/aug6-origin.md
+  - id: german-sixth
+    scene: TheGermanSixth
+    content: content/en/german-sixth.md
+  - id: french-sixth
+    scene: TheFrenchSixth
+    content: content/en/french-sixth.md
+  - id: vagrant-chords
+    scene: TheVagrantChords
+    content: content/en/vagrant-chords.md
+  - id: one-sound-two-roads
+    scene: OneSoundTwoRoads
+    content: content/en/one-sound-two-roads.md
 
 exercises:
   - type: augmented-triad

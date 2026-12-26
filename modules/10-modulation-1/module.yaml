@@ -5,18 +5,22 @@ book:
   pages: "182-212"
 
 lessons:
-  - id: circle-of-fifths
-    scene: TheCircleOfFifths
-    content: content/en/circle-of-fifths.md
+  # short videos, one idea each (on-screen text: content/<lang>/<id>.md)
+  - id: nearest-keys
+    scene: TheNearestKeys
+    content: content/en/nearest-keys.md
+  - id: shared-chords
+    scene: SharedChords
+    content: content/en/shared-chords.md
   - id: three-phases
     scene: ThreePhases
     content: content/en/three-phases.md
-  - id: flat-side
-    scene: FlatSide
-    content: content/en/flat-side.md
-  - id: relative-keys
-    scene: RelativeKeys
-    content: content/en/relative-keys.md
+  - id: down-to-f
+    scene: DownToF
+    content: content/en/down-to-f.md
+  - id: relative-minor
+    scene: ToTheRelativeMinor
+    content: content/en/relative-minor.md
 
 exercises:
   - type: modulation-up

@@ -1,27 +1,25 @@
-# The seventh chord
+# The seventh chord: one more third
 
-**Source**: Harmonielehre, 3rd ed. (1922), ch. IV pp. 99–110 (Septakkorde;
-preparation "Der dissonierende Ton soll in dem vorhergehenden Akkord Konsonanz
-gewesen sein"; resolution by the ascending fourth). Original English prose.
+**Source**: Harmonielehre, 3rd ed. (1922), ch. IV "Septakkorde", pp. 99–102
+("Ein 7-Akkord besteht aus drei sich über einen Grundton aufbauenden Terzen
+… Er ist eine Dissonanz"). Original prose.
 
-Stack one more third on a triad and you have four different tones: root,
-third, fifth — and the **seventh**, a dissonance. Its duties are the ones you
-learned with VII, now applied to a whole family of chords:
+Stack one more third on a triad and you get a **seventh chord**
+(Septakkord): root, third, fifth and seventh. Schoenberg calls it plainly
+a dissonance — the seventh rubs against the root. In four parts the
+complete chord gives every voice its own tone; the seventh and the root
+are its characteristic tones and are never left out.
 
-1. **prepared** — the seventh already stands, as a consonance, in the same
-   voice in the chord before;
-2. **resolved** — it falls by step, while the root leaps a fourth upward:
-   ii7 goes to V, V7 goes to I;
-3. **never doubled** — with four tones in four voices, every tone appears
-   once.
+## On screen (video: TheSeventhChord)
 
-## Narration (video: TheSeventhChord)
-
-1. One more third on top of the triad: four tones. The new one is the
-   seventh — a dissonance.
-2. Listen: the triad at rest, then the seventh chord leaning forward.
-3. Its duties you already know. Prepared: the F is there in IV, in the same
-   voice. Resolved: it falls to E while the root leaps a fourth. Never
-   doubled.
-4. V7 to I — the most important progression in tonal music, and it obeys
-   the same three duties.
+- title: The seventh chord: one more third
+- build: A triad: root, third and fifth, stacked in thirds.
+- root: root
+- third: 3rd
+- fifth: 5th
+- seventh: 7th
+- add: One more third on top: F. Now the chord has a seventh.
+- compare: Hear the triad, then the seventh chord.
+- rub: The triad rests. The seventh chord leans: F rubs against G.
+- four: Four voices, four tones: each voice sings one of them.
+- remember: A seventh chord is a triad plus one more third. The seventh is a dissonance.

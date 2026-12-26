@@ -5,12 +5,19 @@ book:
   pages: "137-153"
 
 lessons:
-  - id: root-progressions
-    scene: RootProgressions
-    content: content/en/root-progressions.md
-  - id: no-band-connection
-    scene: NoBandConnection
-    content: content/en/no-band-connection.md
+  # short videos, one idea each (on-screen text: content/<lang>/<id>.md)
+  - id: strong-progressions
+    scene: StrongProgressions
+    content: content/en/strong-progressions.md
+  - id: weak-progressions
+    scene: WeakProgressions
+    content: content/en/weak-progressions.md
+  - id: superstrong-progressions
+    scene: SuperstrongProgressions
+    content: content/en/superstrong-progressions.md
+  - id: no-common-tone
+    scene: NoCommonTone
+    content: content/en/no-common-tone.md
   - id: design-your-plan
     scene: DesignYourPlan
     content: content/en/design-your-plan.md

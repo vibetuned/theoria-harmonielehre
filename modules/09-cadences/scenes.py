@@ -1,342 +1,365 @@
-"""Module 09 lessons: cadences, deceptive cadences, the cadential six-four,
-and the freer seventh degree.
+"""Module 09 lessons (Harmonielehre ch. VII pp. 153-177 and ch. VIII pp. 178-181):
+closes and cadences, one per video — the full close (IV or ii, V, I), the
+half close, the plagal close after a full close, the deceptive cadence in
+major and in minor, the cadential six-four (its role in the cadence; the
+six-four as an inversion belongs to module 05), and the freer vii°6.
+
+One idea per video; every word on screen comes from content/<lang>/; every
+four-part chord shown is listed in CHORD_EXAMPLES and checked against
+Schoenberg's rules (theoria.rules.schoenberg) by tests/test_scene_examples.py.
 
 Render:
-    PYGLET_SHADOW_WINDOW=0 uv run manimgl courses/harmony-1/modules/09-cadences/scenes.py Cadences -w -l
+    PYGLET_SHADOW_WINDOW=0 uv run manimgl courses/harmony-1/modules/09-cadences/scenes.py TheFullClose -w -l
 """
 
-from manimlib import (
-    DOWN,
-    UP,
-    Arrow,
-    FadeIn,
-    FadeOut,
-    Scene,
-    Text,
-    VGroup,
-    Write,
-)
+from manimlib import FadeIn, FadeOut, VGroup
 
-from theoria.audio import add_chord_sequence_sound, add_pitches_sound
-from theoria.notation.staff import grand_staff_for, place_satb
-from theoria.theme import BLUE, HIGHLIGHT, ORANGE
+from theoria.notation.chords import ChordStaff, play_chords, play_voice
+from theoria.notation.lesson import STAGE_TOP_TAGGED, LessonScene, bracket
+from theoria.theme import BLUE, GREEN, HIGHLIGHT, ORANGE
 
+# --- every four-part example the videos show (bass, tenor, alto, soprano) ---
+I_C = ("C3", "E4", "G4", "C5")
+IV_C = ("F3", "F4", "A4", "C5")
+V_C = ("G3", "D4", "G4", "B4")
+II_C = ("D3", "D4", "F4", "A4")
+# the half close: I - vi - IV - V
+VI_HALF = ("A2", "E4", "A4", "C5")
+IV_HALF = ("F2", "F4", "A4", "C5")
+V_HALF = ("G2", "D4", "G4", "B4")
+# the deceptive cadence and the close prepared again
+VI_DECEPTIVE = ("A3", "C4", "E4", "A4")
+IV_AGAIN = ("F3", "C4", "F4", "A4")
+V_AGAIN = ("G3", "B3", "D4", "G4")
+I_AGAIN = ("C3", "C4", "E4", "G4")
+# A minor: i - iv - V - VI (G sharp rises, the third of VI doubled)
+I_A = ("A2", "C4", "E4", "A4")
+IV_A = ("D3", "D4", "F4", "A4")
+V_A = ("E3", "B3", "E4", "G#4")
+VI_A = ("F3", "A3", "C4", "A4")
+# the cadential six-four over the bass of V
+I64 = ("G3", "E4", "G4", "C5")
+# the freer vii°6, in C and in A minor
+VII6_C = ("D3", "D4", "F4", "B4")
+I6_C = ("E3", "C4", "G4", "C5")
+VII6_A = ("B2", "B3", "D4", "G#4")
+I6_A = ("C3", "A3", "E4", "A4")
 
-def _grand(scene, n_slots):
-    """Grand staff sized for n chord slots; returns (staves, xs)."""
-    staves, xs = grand_staff_for(n_slots)
-    scene.play(Write(staves["treble"].lines), Write(staves["bass"].lines))
-    scene.play(
-        Write(staves["treble"].clef("gClef")), Write(staves["bass"].clef("fClef"))
-    )
-    return staves, xs
+CHORD_EXAMPLES = {
+    "full-close": {"key": "C", "chords": [("I", I_C), ("IV", IV_C), ("V", V_C), ("I", I_C)]},
+    "full-close-ii": {"key": "C", "chords": [("I", I_C), ("ii", II_C), ("V", V_C), ("I", I_C)]},
+    "half-close": {"key": "C", "chords": [("I", I_C), ("vi", VI_HALF), ("IV", IV_HALF), ("V", V_HALF)]},
+    "plagal": {"key": "C", "chords": [("I", I_C), ("V", V_C), ("I", I_C), ("IV", IV_C), ("I", I_C)]},
+    "deceived": {"key": "C", "chords": [("I", I_C), ("IV", IV_C), ("V", V_C), ("vi", VI_DECEPTIVE)]},
+    "close-again": {"key": "C", "chords": [("vi", VI_DECEPTIVE), ("IV", IV_AGAIN), ("V", V_AGAIN), ("I", I_AGAIN)]},
+    "deceptive-minor": {"key": "a", "chords": [("i", I_A), ("iv", IV_A), ("V", V_A), ("VI", VI_A)]},
+    "cadential-six-four": {"key": "C", "chords": [("I", I_C), ("IV", IV_C), ("I6/4", I64), ("V", V_C), ("I", I_C)]},
+    "freer-vii": {"key": "C", "chords": [("I", I_C), ("vii°6", VII6_C), ("I6", I6_C)]},
+    "freer-vii-minor": {"key": "a", "chords": [("i", I_A), ("vii°6", VII6_A), ("i6", I6_A)]},
+}
 
-
-def _chord(scene, staves, pitches, x, label_text, sound=True, duration=1.2):
-    heads, extras = place_satb(staves, pitches, x)
-    label = Text(label_text, font_size=24)
-    label.move_to(staves["bass"].point_for(x + 0.7, -6))
-    if sound:
-        add_pitches_sound(scene, list(pitches), duration=duration)
-    scene.play(
-        FadeIn(VGroup(extras, *heads.values()), lag_ratio=0.15, scale=0.8),
-        FadeIn(label),
-        run_time=0.8,
-    )
-    return heads, VGroup(extras, label)
-
-
-def _phrase(scene, staves, phrase, xs, duration=0.9):
-    chords, extras = {}, VGroup()
-    for (label_text, pitches), x in zip(phrase, xs):
-        heads, extra = _chord(scene, staves, pitches, x, label_text, duration=duration)
-        chords[x] = heads
-        extras.add(extra)
-        extras.add(VGroup(*heads.values()))
-    return chords, extras
+CHORD_SECONDS = 1.3
 
 
-# realize_phrase — all verified against the rules
-AUTH_IV = (
-    ("I", ("C3", "E4", "G4", "C5")),
-    ("IV", ("F3", "F4", "A4", "C5")),
-    ("V", ("G3", "D4", "G4", "B4")),
-    ("I", ("C3", "E4", "G4", "C5")),
-)
-AUTH_II = (
-    ("I", ("C3", "E4", "G4", "C5")),
-    ("ii", ("D3", "D4", "F4", "A4")),
-    ("V", ("G3", "D4", "G4", "B4")),
-    ("I", ("C3", "E4", "G4", "C5")),
-)
-HALF = (
-    ("I", ("C3", "E4", "G4", "C5")),
-    ("vi", ("A2", "E4", "A4", "C5")),
-    ("IV", ("F2", "F4", "A4", "C5")),
-    ("V", ("G2", "D4", "G4", "B4")),
-)
-PLAGAL = (
-    ("I", ("C3", "C4", "G4", "E5")),
-    ("IV", ("F2", "C4", "A4", "F5")),
-    ("I", ("C3", "C4", "G4", "E5")),
-)
+# --- local helpers ----------------------------------------------------------
 
 
-class Cadences(Scene):
+def system(chords, top: float = STAGE_TOP_TAGGED, bottom: float = -2.45, room: float = 0.85, **kwargs) -> ChordStaff:
+    """A ChordStaff between `top` and `bottom` whose staff space is chosen so
+    it fits WITHOUT the kit's fit() shrinking it (fit() scales the notes
+    but keeps the numeral offset, so shrunk numerals hang into the caption
+    band); `room` is the space kept under the notes for numerals (more for
+    figures above numerals)."""
+    ss = kwargs.pop("staff_space", 0.3)
+    trial = ChordStaff(chords, staff_space=ss, bounds=None, **kwargs)
+    span = trial.notes_top() - trial.notes_bottom()
+    if span + room > top - bottom:
+        ss *= (top - bottom - room) / span * 0.98
+    return ChordStaff(chords, staff_space=ss, bounds=None, **kwargs).fit(top, bottom, numeral_room=room)
+
+
+def show(scene, staff: ChordStaff, numerals: VGroup, run_time: float = 0.5):
+    scene.play(FadeIn(staff), FadeIn(numerals), run_time=run_time)
+
+
+def over(staff: ChordStaff, i: int, j: int, text: str, color) -> VGroup:
+    """A bracket over chords i..j, its label above (names a stretch)."""
+    pad = 0.35
+    return bracket(staff.x(i) - pad, staff.x(j) + pad, staff.notes_top() + 0.35, text, color=color,
+                   below=False, size=32)
+
+
+# ---------------------------------------------------------------------------
+
+
+class TheFullClose(LessonScene):
     def construct(self):
-        # {[1]} Checkpoint: title
-        title = Text("Closes and cadences", font_size=40).to_edge(UP)
-        self.play(Write(title))
-        staves, xs = _grand(self, 9)
+        # {[1]} Checkpoint: title; I - IV - V - I
+        self.title(tag=True)
+        staff = system([I_C, IV_C, V_C, I_C])
+        numerals = staff.numerals(["I", "IV", "V", "I"])
+        show(self, staff, numerals)
+        self.say("stop")
+        play_chords(self, staff, seconds=CHORD_SECONDS, last=2.2)
+        self.settle()
 
-        # {[2]} Checkpoint: the full close, through IV and through ii
-        _, iv_extras = _phrase(self, staves, AUTH_IV, xs[0:4])
-        caption = Text(
-            "the full close: subdominant side, dominant, home", font_size=26
-        )
-        caption.next_to(staves["bass"].lines, DOWN, buff=1.2)
-        self.play(FadeIn(caption))
-        _, ii_extras = _phrase(self, staves, AUTH_II, xs[5:9])
-        self.wait(0.8)
-        self.play(FadeOut(caption), FadeOut(iv_extras), FadeOut(ii_extras))
+        # {[2]} Checkpoint: IV brings F — not G major
+        for v in ("bass", "tenor"):
+            staff.voice(1, v).set_color(BLUE)
+        numerals[1].set_color(BLUE)
+        self.say("f")
+        play_chords(self, staff, order=[1], last=2.0, color=BLUE)
+        self.settle()
 
-        # {[3]} Checkpoint: the half close — a comma, not a period
-        _, half_extras = _phrase(self, staves, HALF, xs[1:8:2])
-        half_caption = Text(
-            "the half close rests on V: a comma, not a period",
-            font_size=26,
-            color=HIGHLIGHT,
-        )
-        half_caption.next_to(staves["bass"].lines, DOWN, buff=1.2)
-        self.play(FadeIn(half_caption))
-        self.wait(1.5)
-        self.play(FadeOut(half_caption), FadeOut(half_extras))
+        # {[3]} Checkpoint: V brings B — not F major
+        staff.voice(2, "soprano").set_color(HIGHLIGHT)
+        numerals[2].set_color(HIGHLIGHT)
+        self.say("b")
+        play_chords(self, staff, order=[2], last=2.0)
+        self.settle()
 
-        # {[4]} Checkpoint: the plagal close — the Amen
-        _, plagal_extras = _phrase(self, staves, PLAGAL, xs[2:7:2], duration=1.3)
-        plagal_caption = Text(
-            "the plagal close: IV to I — the Amen", font_size=26, color=BLUE
-        )
-        plagal_caption.next_to(staves["bass"].lines, DOWN, buff=1.2)
-        self.play(FadeIn(plagal_caption))
-        self.wait(1.5)
+        # {[4]} Checkpoint: F and B together: only C major — home to I
+        numerals[3].set_color(GREEN)
+        self.say("only")
+        play_chords(self, staff, order=[1, 2, 3], seconds=1.4, last=2.4, color=GREEN)
+        self.settle()
+        self.clear_stage()
 
-        # {[5]} Checkpoint: closing rule
-        self.play(FadeOut(plagal_caption))
-        closing = Text("from now on, every phrase ends with a cadence", font_size=28)
-        closing.next_to(staves["bass"].lines, DOWN, buff=1.2)
-        self.play(FadeIn(closing))
-        self.wait(1.5)
+        # {[5]} Checkpoint: ii stands in for IV
+        staff = system([I_C, II_C, V_C, I_C])
+        numerals = staff.numerals(["I", "ii", "V", "I"])
+        staff.voice(1, "alto").set_color(BLUE)
+        staff.voice(2, "soprano").set_color(HIGHLIGHT)
+        numerals[1].set_color(BLUE)
+        show(self, staff, numerals)
+        self.say("ii")
+        play_chords(self, staff, seconds=CHORD_SECONDS, last=2.4)
+        self.settle()
 
-
-# realize_phrase([1, 4, 5, 6, 4, 5, 1], "C") — verified
-DECEPTIVE = (
-    ("I", ("C3", "E4", "G4", "C5")),
-    ("IV", ("F3", "F4", "A4", "C5")),
-    ("V", ("G3", "D4", "G4", "B4")),
-    ("vi", ("A3", "C4", "E4", "A4")),
-    ("IV", ("F3", "C4", "F4", "A4")),
-    ("V", ("G3", "B3", "D4", "G4")),
-    ("I", ("C3", "C4", "E4", "G4")),
-)
-EXPECTED_I = ("C3", "E4", "G4", "C5")
+        # {[6]} Checkpoint: remember
+        self.remember()
 
 
-class DeceptiveCadences(Scene):
+class TheHalfClose(LessonScene):
     def construct(self):
-        # {[1]} Checkpoint: title and the prepared cadence
-        title = Text("The deceptive cadence", font_size=40).to_edge(UP)
-        self.play(Write(title))
-        staves, DECEPTIVE_X = _grand(self, len(DECEPTIVE))
-        chords = {}
-        for (label_text, pitches), x in zip(DECEPTIVE[:3], DECEPTIVE_X[:3]):
-            chords[x], _ = _chord(self, staves, pitches, x, label_text, duration=1.0)
-        expect_caption = Text(
-            "the ear already hears home…", font_size=26
-        )
-        expect_caption.next_to(staves["bass"].lines, DOWN, buff=1.2)
-        add_pitches_sound(self, list(EXPECTED_I), duration=1.2)
-        self.play(FadeIn(expect_caption))
-        self.wait(1.4)
+        # {[1]} Checkpoint: title; a phrase that stops on V
+        self.title(tag=True)
+        staff = system([I_C, VI_HALF, IV_HALF, V_HALF])
+        numerals = staff.numerals(["I", "vi", "IV", "V"])
+        show(self, staff, numerals)
+        self.say("phrase")
+        play_chords(self, staff, seconds=CHORD_SECONDS, last=2.4)
+        self.settle()
 
-        # {[2]} Checkpoint: VI arrives instead
-        self.play(FadeOut(expect_caption))
-        vi_heads, _ = _chord(
-            self, staves, DECEPTIVE[3][1], DECEPTIVE_X[3], "vi", duration=1.4
-        )
-        for head in vi_heads.values():
-            head.set_color(ORANGE)
-        deceive_caption = Text(
-            "…but VI arrives: deceived — and the phrase is still alive",
-            font_size=26,
-            color=ORANGE,
-        )
-        deceive_caption.next_to(staves["bass"].lines, DOWN, buff=1.2)
-        self.play(FadeIn(deceive_caption))
-        self.wait(1.4)
+        # {[2]} Checkpoint: V pulls on — a comma
+        numerals[3].set_color(BLUE)
+        self.say("comma")
+        play_chords(self, staff, order=[3], last=2.6, color=BLUE, keep=True)
+        self.settle()
 
-        # {[3]} Checkpoint: the real close, prepared once more
-        self.play(FadeOut(deceive_caption))
-        for (label_text, pitches), x in zip(DECEPTIVE[4:], DECEPTIVE_X[4:]):
-            chords[x], _ = _chord(self, staves, pitches, x, label_text, duration=1.0)
-        real_caption = Text(
-            "the close prepared once more — and this time it lands",
-            font_size=26,
-            color=BLUE,
-        )
-        real_caption.next_to(staves["bass"].lines, DOWN, buff=1.2)
-        self.play(FadeIn(real_caption))
-        self.wait(1.2)
+        # {[3]} Checkpoint: the phrase breathes
+        self.say("breathe")
+        staff.restore(3)
+        play_chords(self, staff, seconds=CHORD_SECONDS, last=2.6, color=BLUE)
+        self.settle()
 
-        # {[4]} Checkpoint: the whole phrase heard
-        self.play(FadeOut(real_caption))
-        closing = Text("not a trick — time, bought for the real ending", font_size=28)
-        closing.next_to(staves["bass"].lines, DOWN, buff=1.2)
-        add_chord_sequence_sound(
-            self, [list(p) for _, p in DECEPTIVE], chord_duration=1.0
-        )
-        self.play(FadeIn(closing))
-        self.wait(6.5)
+        # {[4]} Checkpoint: remember
+        self.remember()
 
 
-# realize_phrase([1, 4, (1, "6/4"), 5, 1], "C") — verified (module 05)
-CADENTIAL = (
-    ("I", ("C3", "E4", "G4", "C5")),
-    ("IV", ("F3", "F4", "A4", "C5")),
-    ("I6/4", ("G3", "E4", "G4", "C5")),
-    ("V", ("G3", "D4", "G4", "B4")),
-    ("I", ("C3", "E4", "G4", "C5")),
-)
-
-
-class SixFourInCadence(Scene):
+class ThePlagalClose(LessonScene):
     def construct(self):
-        # {[1]} Checkpoint: title and the phrase
-        title = Text("The six-four in the cadence", font_size=40).to_edge(UP)
-        self.play(Write(title))
-        staves, CADENTIAL_X = _grand(self, len(CADENTIAL))
-        chords = {}
-        for (label_text, pitches), x in zip(CADENTIAL, CADENTIAL_X):
-            chords[x], _ = _chord(self, staves, pitches, x, label_text, duration=1.0)
-        self.wait(0.5)
+        # {[1]} Checkpoint: title; first the real close, V to I
+        self.title(tag=True)
+        staff = system([I_C, V_C, I_C, IV_C, I_C], top=2.6)
+        numerals = staff.numerals(["I", "V", "I", "IV", "I"])
+        full = over(staff, 1, 2, self.t("full"), GREEN)
+        self.play(FadeIn(staff.frame), *(FadeIn(staff.chord(i)) for i in range(3)),
+                  *(FadeIn(numerals[i]) for i in range(3)), run_time=0.5)
+        self.say("first")
+        self.play(FadeIn(full), run_time=0.3)
+        play_chords(self, staff, order=[0, 1, 2], seconds=CHORD_SECONDS, last=2.0)
+        self.settle()
 
-        # {[2]} Checkpoint: the tonic on the dominant's bass
-        herald = Text(
-            "the tonic chord on the dominant's bass — leaning on what must come",
-            font_size=24,
-            color=HIGHLIGHT,
-        )
-        herald.next_to(staves["bass"].lines, DOWN, buff=1.2)
-        stand_arrow = Arrow(
-            chords[CADENTIAL_X[2]]["G3"].get_center(),
-            chords[CADENTIAL_X[3]]["G3"].get_center(),
-            buff=0.2,
-            fill_color=HIGHLIGHT,
-        )
-        self.play(
-            chords[CADENTIAL_X[2]]["G3"].animate.set_color(HIGHLIGHT),
-            chords[CADENTIAL_X[3]]["G3"].animate.set_color(HIGHLIGHT),
-            FadeIn(stand_arrow),
-            FadeIn(herald),
-        )
-        self.wait(1.4)
+        # {[2]} Checkpoint: then IV to I — the Amen
+        plagal = over(staff, 3, 4, self.t("plagal"), BLUE)
+        numerals[3].set_color(BLUE)
+        self.say("amen")
+        self.play(FadeIn(staff.chord(3)), FadeIn(staff.chord(4)), FadeIn(numerals[3]), FadeIn(numerals[4]),
+                  FadeIn(plagal), run_time=0.5)
+        play_chords(self, staff, order=[2, 3, 4], seconds=1.6, last=2.6, color=BLUE)
+        self.settle()
 
-        # {[3]} Checkpoint: it settles into V, then home
-        self.play(FadeOut(herald))
-        settle_arrows = VGroup(
-            Arrow(chords[CADENTIAL_X[2]]["C5"].get_center(), chords[CADENTIAL_X[3]]["B4"].get_center(), buff=0.2, fill_color=BLUE),
-            Arrow(chords[CADENTIAL_X[2]]["E4"].get_center(), chords[CADENTIAL_X[3]]["D4"].get_center(), buff=0.2, fill_color=BLUE),
-        )
-        settle = Text("the upper voices settle — and home", font_size=26, color=BLUE)
-        settle.next_to(staves["bass"].lines, DOWN, buff=1.2)
-        add_chord_sequence_sound(
-            self, [list(CADENTIAL[2][1]), list(CADENTIAL[3][1]), list(CADENTIAL[4][1])],
-            chord_duration=1.1,
-        )
-        self.play(FadeIn(settle_arrows, lag_ratio=0.3), FadeIn(settle))
-        self.wait(2.4)
+        # {[3]} Checkpoint: it confirms what V to I has done
+        self.say("confirm")
+        play_chords(self, staff, seconds=CHORD_SECONDS, last=2.6)
+        self.settle()
 
-        # {[4]} Checkpoint: the herald's work, heard whole
-        self.play(FadeOut(settle))
-        closing = Text("the six-four is the cadence's herald", font_size=28)
-        closing.next_to(staves["bass"].lines, DOWN, buff=1.2)
-        add_chord_sequence_sound(
-            self, [list(p) for _, p in CADENTIAL], chord_duration=1.0
-        )
-        self.play(FadeIn(closing))
-        self.wait(4.8)
+        # {[4]} Checkpoint: remember
+        self.remember()
 
 
-# realize_phrase — verified in C major and A minor
-VII6_MAJOR = (
-    ("I", ("C3", "E4", "G4", "C5")),
-    ("vii°6", ("D3", "D4", "F4", "B4")),
-    ("I6", ("E3", "G3", "C4", "G4")),
-)
-VII6_MINOR = (
-    ("i", ("A2", "E4", "A4", "C5")),
-    ("vii°6", ("B2", "B3", "D4", "G#4")),
-    ("i6", ("C3", "E3", "A3", "A4")),
-)
-
-
-class FreerSeventh(Scene):
+class TheDeceptiveCadence(LessonScene):
     def construct(self):
-        # {[1]} Checkpoint: title
-        title = Text("The freer seventh degree", font_size=40).to_edge(UP)
-        self.play(Write(title))
-        staves, xs = _grand(self, 7)
+        # {[1]} Checkpoint: title; the full close you know
+        self.title(tag=True)
+        staff = system([I_C, IV_C, V_C, I_C])
+        twin = system([I_C, IV_C, V_C, VI_DECEPTIVE])  # same layout, vi in place of I
+        numerals = staff.numerals(["I", "IV", "V", "I"])
+        show(self, staff, numerals)
+        self.say("expect")
+        play_chords(self, staff, seconds=CHORD_SECONDS, last=2.2)
+        self.settle()
 
-        # {[2]} Checkpoint: in major — vii°6 passes between I and I6
-        major_chords = {}
-        major_xs, minor_xs = xs[0:3], xs[4:7]
-        for (label_text, pitches), x in zip(VII6_MAJOR, major_xs):
-            major_chords[x], _ = _chord(self, staves, pitches, x, label_text, duration=1.0)
-        bass_arrows = VGroup(
-            Arrow(major_chords[major_xs[0]]["C3"].get_center(), major_chords[major_xs[1]]["D3"].get_center(), buff=0.2, fill_color=BLUE),
-            Arrow(major_chords[major_xs[1]]["D3"].get_center(), major_chords[major_xs[2]]["E3"].get_center(), buff=0.2, fill_color=BLUE),
-        )
-        caption = Text(
-            "the bass walks by step — vii°6 passes, unprepared", font_size=26, color=BLUE
-        )
-        caption.next_to(staves["bass"].lines, DOWN, buff=1.2)
-        self.play(FadeIn(bass_arrows, lag_ratio=0.3), FadeIn(caption))
-        self.wait(1.4)
+        # {[2]} Checkpoint: V goes to vi instead — deceived
+        vi = twin.chord(3).set_color(ORANGE)
+        vi_numeral = twin.numeral(3, "vi", color=ORANGE)
+        verdict = twin.above(3, self.t("deceptive"), color=ORANGE)
+        self.say("instead")
+        self.play(FadeOut(staff.chord(3)), FadeOut(numerals[3]), FadeIn(vi), FadeIn(vi_numeral),
+                  FadeIn(verdict), run_time=0.5)
+        staff.voices[3] = twin.voices[3]
+        staff.chords[3] = VI_DECEPTIVE
+        play_chords(self, staff, order=[1, 2, 3], seconds=1.4, last=2.4)
+        self.settle()
 
-        # {[3]} Checkpoint: in minor — the leading tone still rises
-        self.play(FadeOut(caption))
-        minor_chords = {}
-        for (label_text, pitches), x in zip(VII6_MINOR, minor_xs):
-            minor_chords[x], _ = _chord(self, staves, pitches, x, label_text, duration=1.0)
-        rise_arrow = Arrow(
-            minor_chords[minor_xs[1]]["G#4"].get_center(),
-            minor_chords[minor_xs[2]]["A4"].get_center(),
-            buff=0.2,
-            fill_color=ORANGE,
-        )
-        minor_caption = Text(
-            "in minor the same — and G sharp still rises home",
-            font_size=26,
-            color=ORANGE,
-        )
-        minor_caption.next_to(staves["bass"].lines, DOWN, buff=1.2)
-        self.play(
-            minor_chords[minor_xs[1]]["G#4"].animate.set_color(ORANGE),
-            minor_chords[minor_xs[2]]["A4"].animate.set_color(ORANGE),
-            FadeIn(rise_arrow),
-            FadeIn(minor_caption),
-        )
-        self.wait(1.4)
+        # {[3]} Checkpoint: the phrase goes on — the close can come again
+        self.caption("again-why")
+        self.clear_stage()
 
-        # {[4]} Checkpoint: closing rule
-        self.play(FadeOut(minor_caption))
-        closing = Text(
-            "in root position, keep the old care — in inversion, it is free",
-            font_size=26,
-        )
-        closing.next_to(staves["bass"].lines, DOWN, buff=1.2)
-        add_chord_sequence_sound(
-            self, [list(p) for _, p in VII6_MAJOR], chord_duration=0.9
-        )
-        self.play(FadeIn(closing))
-        self.wait(3.0)
+        # {[4]} Checkpoint: IV, V, I again — and it lands
+        staff = system([VI_DECEPTIVE, IV_AGAIN, V_AGAIN, I_AGAIN])
+        numerals = staff.numerals(["vi", "IV", "V", "I"])
+        numerals[0].set_color(ORANGE)
+        numerals[3].set_color(GREEN)
+        show(self, staff, numerals)
+        self.say("again")
+        play_chords(self, staff, seconds=CHORD_SECONDS, last=2.6)
+        self.settle()
+
+        # {[5]} Checkpoint: remember
+        self.remember()
+
+
+class DeceptiveInMinor(LessonScene):
+    def construct(self):
+        # {[1]} Checkpoint: title; i - iv - V - VI in A minor
+        self.title(tag=True)
+        staff = system([I_A, IV_A, V_A, VI_A], key="a")
+        numerals = staff.numerals(["i", "iv", "V", "VI"])
+        numerals[3].set_color(ORANGE)
+        show(self, staff, numerals)
+        self.say("minor")
+        play_chords(self, staff, seconds=CHORD_SECONDS, last=2.2)
+        self.settle()
+
+        # {[2]} Checkpoint: G sharp is a turning point — it rises to A
+        staff.voice(2, "soprano").set_color(BLUE)
+        rise = staff.arrow(2, 3, "soprano", color=BLUE)
+        self.say("rises")
+        self.play(FadeIn(rise), run_time=0.4)
+        play_voice(self, staff, "soprano", order=[2, 3], seconds=1.1)
+        self.settle()
+
+        # {[3]} Checkpoint: the other voices move against the bass
+        moves = VGroup(staff.arrow(2, 3, "tenor", color=GREEN), staff.arrow(2, 3, "alto", color=GREEN),
+                       staff.arrow(2, 3, "bass", color=BLUE))
+        self.say("against")
+        self.play(FadeIn(moves), run_time=0.4)
+        play_chords(self, staff, order=[2, 3], seconds=1.5, last=2.2)
+        self.settle()
+
+        # {[4]} Checkpoint: the third of VI, A, is doubled
+        staff.voice(3, "tenor").set_color(HIGHLIGHT)
+        staff.voice(3, "soprano").set_color(HIGHLIGHT)
+        self.say("double")
+        play_chords(self, staff, order=[3], last=2.4)
+        self.settle()
+
+        # {[5]} Checkpoint: remember
+        self.remember()
+
+
+class TheCadentialSixFour(LessonScene):
+    def construct(self):
+        # {[1]} Checkpoint: title; I - IV - I six-four - V - I
+        self.title(tag=True)
+        staff = system([I_C, IV_C, I64, V_C, I_C], room=1.6)
+        numerals = staff.numerals(["I", "IV", "I", "V", "I"], buff=1.05)
+        show(self, staff, numerals)
+        self.say("cadence")
+        play_chords(self, staff, seconds=CHORD_SECONDS, last=2.2)
+        self.settle()
+
+        # {[2]} Checkpoint: the bass reaches G early and stays
+        for i in (2, 3):
+            staff.voice(i, "bass").set_color(BLUE)
+        held = staff.tie(2, "bass", color=BLUE)
+        self.say("bass")
+        self.play(FadeIn(held), run_time=0.4)
+        play_voice(self, staff, "bass", order=[1, 2, 3], seconds=1.0)
+        self.settle()
+
+        # {[3]} Checkpoint: 6 falls to 5, 4 falls to 3 — that is V
+        six_four, five_three = staff.figures(2, "6 4"), staff.figures(3, "5 3")
+        for group in (six_four, five_three):
+            group[0].set_color(GREEN)
+            group[1].set_color(HIGHLIGHT)
+        staff.voice(2, "tenor").set_color(GREEN)
+        staff.voice(2, "soprano").set_color(HIGHLIGHT)
+        falls = VGroup(staff.arrow(2, 3, "tenor", color=GREEN), staff.arrow(2, 3, "soprano", color=HIGHLIGHT))
+        self.say("lean")
+        self.play(FadeIn(six_four), FadeIn(five_three), FadeIn(falls), run_time=0.5)
+        play_chords(self, staff, order=[2, 3], seconds=1.8, last=2.2)
+        self.settle()
+
+        # {[4]} Checkpoint: a delay before V — then the close feels certain
+        self.say("delay")
+        play_chords(self, staff, order=[1, 2, 3, 4], seconds=1.4, last=2.6)
+        self.settle()
+
+        # {[5]} Checkpoint: remember
+        self.remember()
+
+
+class TheFreerSeventhDegree(LessonScene):
+    def construct(self):
+        # {[1]} Checkpoint: title; I - vii°6 - I6, the bass walks up
+        self.title(tag=True)
+        staff = system([I_C, VII6_C, I6_C], width=10.0)
+        numerals = staff.numerals(["I", ("vii°", "6"), ("I", "6")])
+        walk = VGroup(staff.arrow(0, 1, "bass", color=BLUE), staff.arrow(1, 2, "bass", color=BLUE))
+        show(self, staff, numerals)
+        self.say("passing")
+        self.play(FadeIn(walk), run_time=0.4)
+        play_chords(self, staff, seconds=1.4, last=2.2)
+        self.settle()
+
+        # {[2]} Checkpoint: the diminished fifth arrives unprepared
+        staff.voice(1, "alto").set_color(HIGHLIGHT)
+        self.say("free")
+        play_chords(self, staff, order=[0, 1], seconds=1.4, last=2.0)
+        self.settle()
+
+        # {[3]} Checkpoint: its third, D, is doubled
+        staff.voice(1, "bass").set_color(BLUE)
+        staff.voice(1, "tenor").set_color(BLUE)
+        self.say("third")
+        play_chords(self, staff, order=[1], last=2.2, color=BLUE)
+        self.settle()
+        self.clear_stage()
+
+        # {[4]} Checkpoint: in minor — and G sharp still rises
+        staff = system([I_A, VII6_A, I6_A], key="a", width=10.0)
+        numerals = staff.numerals(["i", ("vii°", "6"), ("i", "6")])
+        staff.voice(1, "soprano").set_color(BLUE)
+        marks = VGroup(staff.arrow(1, 2, "soprano", color=BLUE),
+                       staff.arrow(0, 1, "bass", color=BLUE), staff.arrow(1, 2, "bass", color=BLUE))
+        show(self, staff, numerals)
+        self.say("minor")
+        self.play(FadeIn(marks), run_time=0.4)
+        play_chords(self, staff, seconds=1.4, last=2.2)
+        self.settle()
+
+        # {[5]} Checkpoint: remember
+        self.remember()

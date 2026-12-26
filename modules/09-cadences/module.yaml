@@ -5,17 +5,27 @@ book:
   pages: "153-181"
 
 lessons:
-  - id: cadences
-    scene: Cadences
-    content: content/en/cadences.md
+  # short videos, one idea each (on-screen text: content/<lang>/<id>.md)
+  - id: full-close
+    scene: TheFullClose
+    content: content/en/full-close.md
+  - id: half-close
+    scene: TheHalfClose
+    content: content/en/half-close.md
+  - id: plagal-close
+    scene: ThePlagalClose
+    content: content/en/plagal-close.md
   - id: deceptive
-    scene: DeceptiveCadences
+    scene: TheDeceptiveCadence
     content: content/en/deceptive.md
-  - id: six-four-in-cadence
-    scene: SixFourInCadence
-    content: content/en/six-four-in-cadence.md
+  - id: deceptive-minor
+    scene: DeceptiveInMinor
+    content: content/en/deceptive-minor.md
+  - id: cadential-six-four
+    scene: TheCadentialSixFour
+    content: content/en/cadential-six-four.md
   - id: freer-seventh
-    scene: FreerSeventh
+    scene: TheFreerSeventhDegree
     content: content/en/freer-seventh.md
 
 exercises:

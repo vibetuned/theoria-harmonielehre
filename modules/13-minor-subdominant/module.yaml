@@ -5,15 +5,22 @@ book:
   pages: "270-287"
 
 lessons:
+  # short videos, one idea each (on-screen text: content/<lang>/<id>.md)
   - id: minor-subdominant
     scene: TheMinorSubdominant
     content: content/en/minor-subdominant.md
+  - id: light-dims
+    scene: TheLightDims
+    content: content/en/light-dims.md
   - id: flat-six
     scene: TheFlatSix
     content: content/en/flat-six.md
   - id: neapolitan
     scene: TheNeapolitan
     content: content/en/neapolitan.md
+  - id: neapolitan-to-v
+    scene: NeapolitanToTheDominant
+    content: content/en/neapolitan-to-v.md
 
 exercises:
   - type: minor-subdominant

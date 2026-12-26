@@ -2,15 +2,34 @@ slug: 16-chorale
 title: "Chorale harmonization and the closes"
 book:
   chapters: ["XVI"]
-  pages: "372-395"
+  pages: "342-371"
 
 lessons:
-  - id: the-chorale
-    scene: TheChorale
-    content: content/en/the-chorale.md
-  - id: the-closes
-    scene: TheCloses
-    content: content/en/the-closes.md
+  # short videos, one idea each (on-screen text: content/<lang>/<id>.md)
+  - id: the-melody-is-given
+    scene: TheMelodyIsGiven
+    content: content/en/the-melody-is-given.md
+  - id: one-tone-three-chords
+    scene: OneToneThreeChords
+    content: content/en/one-tone-three-chords.md
+  - id: choose-the-close
+    scene: ChooseTheClose
+    content: content/en/choose-the-close.md
+  - id: back-to-front
+    scene: BackToFront
+    content: content/en/back-to-front.md
+  - id: the-plagal-close
+    scene: ThePlagalClose
+    content: content/en/the-plagal-close.md
+  - id: the-authentic-close
+    scene: TheAuthenticClose
+    content: content/en/the-authentic-close.md
+  - id: one-close-many-dresses
+    scene: OneCloseManyDresses
+    content: content/en/one-close-many-dresses.md
+  - id: lighter-closes
+    scene: LighterCloses
+    content: content/en/lighter-closes.md
 
 exercises:
   - type: chorale

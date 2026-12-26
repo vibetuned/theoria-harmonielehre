@@ -1,18 +1,23 @@
-# The triads of the minor key
+# The triads of a minor key
 
-**Source**: Harmonielehre, 3rd ed. (1922), ch. V pp. 122–129 (Die
-leitereigenen Dreiklänge in Moll). Original English prose.
+**Source**: Harmonielehre, 3rd ed. (1922), ch. V "Die leitereigenen
+Dreiklänge in Moll", p. 122 (example 41). Original prose.
 
-Build triads on the degrees of the minor scale — with the leading tone raised
-where the harmony must lead — and the family looks different from major:
-**i** and **iv** are minor, **III** and **VI** are major, **ii°** is
-diminished, and **V** and **vii°** carry the **raised seventh degree**: V
-becomes major, vii° diminished, exactly the shapes that pull toward the tonic.
+Build a triad on each degree of A minor and the family looks different
+from major: **i** and **iv** are minor, **III** and **VI** are major,
+**ii°** is diminished — the same chord as vii° in C major. **V** and
+**vii°** use the raised G sharp: V becomes a major chord whose leading
+tone pulls to A, and vii° is diminished. Schoenberg lists more forms (the
+raised tones make a second chord on most degrees, even an augmented III);
+these seven are the ones used first.
 
-## Narration (video: MinorTriads)
+## On screen (video: MinorTriads)
 
-1. Seven degrees again — but the family has changed.
-2. One, and four: minor. Three, and six: major. Two: diminished.
-3. Five and seven carry the raised leading tone — G sharp. That raised
-   tone is what lets minor cadence at all.
-4. Same laws as before; the turning points now steer the voices.
+- title: The triads of a minor key
+- build: A triad on every degree of A minor.
+- minor: i and iv are minor chords.
+- major: III and VI are major chords.
+- dim: ii° is diminished: B, D, F.
+- raised: V and vii° take the raised G sharp.
+- close: That makes V major, and V to i can close.
+- remember: In minor: i, ii°, III, iv, V, VI, vii°. V and vii° take G sharp.

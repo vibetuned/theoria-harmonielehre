@@ -5,15 +5,22 @@ book:
   pages: "43-53"
 
 lessons:
-  - id: four-part-setting
-    scene: FourPartSetting
-    content: content/en/four-part-setting.md
+  # short videos, one idea each (on-screen text: content/<lang>/<id>.md)
   - id: harmonic-band
     scene: HarmonicBand
     content: content/en/harmonic-band.md
   - id: shortest-way
     scene: ShortestWay
     content: content/en/shortest-way.md
+  - id: which-chords-share
+    scene: WhichChordsShare
+    content: content/en/which-chords-share.md
+  - id: three-questions
+    scene: ThreeQuestions
+    content: content/en/three-questions.md
+  - id: little-phrases
+    scene: LittlePhrases
+    content: content/en/little-phrases.md
 
 exercises:
   - type: chord-connection

@@ -1,20 +1,21 @@
-# The minor subdominant
+# The minor subdominant: the tonic as a dominant
 
-**Source**: Harmonielehre, 3rd ed. (1922), ch. XIII pp. 270–287
-("Beziehungen zur Moll-Unterdominante"). Original English prose.
+**Source**: Harmonielehre, 3rd ed. (1922), ch. XIII ("Beziehungen zur Moll-Unterdominante"), pp. 270–272. Original prose.
 
-Major and minor share a tonic — and through that shared tonic, major may
-**borrow** from its parallel minor. The chords it borrows first belong to
-the subdominant side: **iv** instead of IV, with the lowered sixth degree
-darkening the same function. The borrowed tone keeps its minor manners:
-**the lowered sixth falls**.
+The far journeys downward showed that the C major chord can act as the
+dominant of F minor. Schoenberg uses the same relation inside one key:
+because C can lead to F minor, the chords of F minor may join C major —
+iv first of all, with the darker A♭ in place of A. He calls these chords
+relatives by marriage ("angeheiratete Verwandte"): related to C major only
+through its tonic. They give the harmony "schärfere Lichter, dunklere
+Schatten" — sharper lights, darker shadows.
 
-The most beautiful use is chromatic: IV, then iv — the same chord darkening
-in place, A to A flat to G, a line the ear follows like a dimming light.
+## On screen (video: TheMinorSubdominant)
 
-## Narration (video: TheMinorSubdominant)
-
-1. Major and minor share a tonic — and through it, major may borrow.
-2. IV, and then iv: the same function, darkened. Listen to the light dim.
-3. The borrowed tone keeps its minor manners: A flat falls to G, always.
-4. One lowered tone, and the cadence gains a shadow.
+- title: The minor subdominant
+- dominant: Hear C major as a dominant: it leads to F minor.
+- lead: E rises to F, just as a leading tone would.
+- join: So F minor's chords may join C major. The first is iv.
+- marriage: Schoenberg calls them relatives by marriage: related through C.
+- cadence: In a cadence, iv does IV's job, with a shadow.
+- remember: The C major chord can lead to F minor, so F minor's chords can join C major. The first of them is iv.

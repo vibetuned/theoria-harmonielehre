@@ -1,30 +1,30 @@
 # Design your own phrase
 
-**Source**: Harmonielehre, 3rd ed. (1922), ch. VII pp. 140–153 (guidelines),
-and the method chapter pp. 8–13: the pupil chooses the chord sequence
-himself — Schoenberg rejected realizing given basses for exactly this reason.
-Original English prose.
+**Source**: Harmonielehre, 3rd ed. (1922), ch. VII, pp. 145–150 (the strong,
+weak and superstrong steps; variety against monotony, pp. 147–148;
+Richtlinien I "Über die Fundamentfolgen", p. 150); the pupil invents his
+own progressions instead of realizing given figured basses ("daraus lernt
+er bloß Stimmführung"), "Die Methode der Harmonielehre", pp. 8–13.
+Original prose.
 
-Until now every worksheet gave you the plan. From here, **the plan is
-yours**. The rules of the game:
+From here on you choose the chords yourself, as Schoenberg's pupils did.
+Plan the roots first and judge every step: strong steps can stand
+anywhere; a weak step needs a strong one right after it; a superstrong
+step is used sparingly; and the phrase ends with a cadence. Only then
+write the four voices. The answer key of these exercises is one **model
+solution** — yours may differ and be just as right.
 
-1. begin and end on I; close with V–I or IV–I;
-2. mostly ascending progressions — a fourth up, a third down;
-3. at least one step progression;
-4. descents are welcome but *embedded* — never two in a row;
-5. then realize your plan: band, shortest way, contrary motion where no
-   band exists, turning points in minor.
+## On screen (video: DesignYourPlan)
 
-The answer key of these exercises is one **model solution**. Yours may be
-different and just as right — that is the point.
-
-## Narration (video: DesignYourPlan)
-
-1. Until now, the plan was given. From here, the plan is yours.
-2. Watch one being designed: I — then V, a descent, so an answer must
-   follow. VI: a step upward. IV: a third down, ascending. V: a step. And
-   home to I.
-3. Every transition judged: descending, step, ascending, step, ascending —
-   varied, mostly rising, closing strong.
-4. Now realized in four parts — every law you know, in one phrase you
-   designed yourself.
+- title: Design your own phrase
+- start: Now you choose the chords. Begin on I.
+- weak: weak
+- strong: strong
+- superstrong: superstrong
+- to-v: Then V: a weak step. So a strong one must come soon.
+- to-vi: vi: roots a step apart, a superstrong step.
+- to-iv: IV: down a third, a strong step.
+- close: V and home to I: a strong close.
+- judge: Mostly strong steps, one weak step answered at once.
+- write: Now write it in four parts, with every rule you know.
+- remember: Plan the roots first: mostly strong steps, a weak one only before a strong one, and a cadence at the end.

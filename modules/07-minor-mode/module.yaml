@@ -5,15 +5,19 @@ book:
   pages: "116-136"
 
 lessons:
-  - id: minor-key
-    scene: TheMinorKey
-    content: content/en/minor-key.md
+  # short videos, one idea each (on-screen text: content/<lang>/<id>.md)
+  - id: minor-rising-form
+    scene: WhyMinorRises
+    content: content/en/minor-rising-form.md
+  - id: turning-points
+    scene: TheTurningPoints
+    content: content/en/turning-points.md
   - id: minor-triads
     scene: MinorTriads
     content: content/en/minor-triads.md
-  - id: minor-connections
-    scene: MinorConnections
-    content: content/en/minor-connections.md
+  - id: turning-points-four-parts
+    scene: TurningPointsInFourParts
+    content: content/en/turning-points-four-parts.md
   - id: minor-sevenths
     scene: MinorSevenths
     content: content/en/minor-sevenths.md

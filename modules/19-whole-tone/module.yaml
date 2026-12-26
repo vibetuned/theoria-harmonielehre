@@ -5,21 +5,43 @@ book:
   # printed pages estimated from scan-image alignment (printed ≈ pdf page + 9)
   pages: "489-516"
 
-# presentation lesson + one lesson per chord type; examples/ holds the
-# book's music (OMR MusicXML from the PD 1922 scan)
+# short videos, one idea each (on-screen text: content/<lang>/<id>.md);
+# examples/ holds the book's music (OMR MusicXML from the PD 1922 scan;
+# ex328-pastoral.musicxml is a hand transcription checked against it)
 lessons:
   - id: the-whole-tone-scale
     scene: TheWholeToneScale
     content: content/en/the-whole-tone-scale.md
-  - id: five-part-chords
-    scene: FivePartChords
-    content: content/en/five-part-chords.md
-  - id: six-part-chords
-    scene: SixPartChords
-    content: content/en/six-part-chords.md
-  - id: quartal-chords
-    scene: QuartalChords
-    content: content/en/quartal-chords.md
+  - id: from-the-augmented-triad
+    scene: FromTheAugmentedTriad
+    content: content/en/from-the-augmented-triad.md
+  - id: only-two-scales
+    scene: OnlyTwoScales
+    content: content/en/only-two-scales.md
+  - id: five-part-chord
+    scene: TheFivePartChord
+    content: content/en/five-part-chord.md
+  - id: like-to-like
+    scene: LikeToLike
+    content: content/en/like-to-like.md
+  - id: six-part-chord
+    scene: TheSixPartChord
+    content: content/en/six-part-chord.md
+  - id: six-doors
+    scene: SixDoors
+    content: content/en/six-doors.md
+  - id: fourth-chords
+    scene: FourthChords
+    content: content/en/fourth-chords.md
+  - id: the-horn-call
+    scene: TheHornCall
+    content: content/en/the-horn-call.md
+  - id: spread-wide
+    scene: SpreadWide
+    content: content/en/spread-wide.md
+  - id: the-last-word
+    scene: TheLastWord
+    content: content/en/the-last-word.md
 
 exercises:
   - type: whole-tone-dominant

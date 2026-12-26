@@ -2,21 +2,22 @@ slug: 15-modulation-3
 title: "Modulation III: to the 2nd, 5th and 6th circles — by way of stations"
 book:
   chapters: ["XV"]
-  pages: "342-371"
+  pages: "321-341"
 
 lessons:
-  - id: by-way-of-stations
-    scene: ByWayOfStations
-    content: content/en/by-way-of-stations.md
+  # short videos, one idea each (on-screen text: content/<lang>/<id>.md)
   - id: second-circle
     scene: TheSecondCircle
     content: content/en/second-circle.md
-  - id: long-journeys
-    scene: TheLongJourneys
-    content: content/en/long-journeys.md
+  - id: five-circles
+    scene: FiveCircles
+    content: content/en/five-circles.md
   - id: meeting-point
     scene: TheMeetingPoint
     content: content/en/meeting-point.md
+  - id: beyond-six
+    scene: BeyondTheSixth
+    content: content/en/beyond-six.md
 
 exercises:
   - type: modulation-stations

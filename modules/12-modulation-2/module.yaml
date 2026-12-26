@@ -5,18 +5,25 @@ book:
   pages: "253-269"
 
 lessons:
-  - id: farther-journeys
-    scene: FartherJourneys
-    content: content/en/farther-journeys.md
-  - id: third-circle-up
-    scene: ThirdCircleUp
-    content: content/en/third-circle-up.md
-  - id: downward-far
-    scene: DownwardFar
-    content: content/en/downward-far.md
-  - id: the-vehicle
-    scene: TheVehicle
-    content: content/en/the-vehicle.md
+  # short videos, one idea each (on-screen text: content/<lang>/<id>.md)
+  - id: one-dominant-two-keys
+    scene: OneDominantTwoKeys
+    content: content/en/one-dominant-two-keys.md
+  - id: three-circles-up
+    scene: ThreeCirclesUp
+    content: content/en/three-circles-up.md
+  - id: dwelling-on-the-dominant
+    scene: DwellingOnTheDominant
+    content: content/en/dwelling-on-the-dominant.md
+  - id: four-circles-up
+    scene: FourCirclesUp
+    content: content/en/four-circles-up.md
+  - id: three-circles-down
+    scene: TonicTurnedDominant
+    content: content/en/three-circles-down.md
+  - id: dim7-as-means
+    scene: DiminishedSeventhAsMeans
+    content: content/en/dim7-as-means.md
 
 exercises:
   - type: modulation-far

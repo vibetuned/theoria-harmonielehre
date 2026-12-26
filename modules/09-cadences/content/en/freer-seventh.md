@@ -1,25 +1,24 @@
-# The freer seventh degree, in major and minor
+# vii°6: the seventh degree passes freely
 
-**Source**: Harmonielehre, 3rd ed. (1922), ch. VIII pp. 178–181 ("Freiere
-Behandlung der VII. Stufe in Dur und Moll"). Original English prose.
+**Source**: Harmonielehre, 3rd ed. (1922), ch. VIII "Freiere Behandlung der
+VII. Stufe in Dur und Moll", pp. 178–181 (the 6-chord of VII "durch die
+melodische Führung dieser Stimmen ebenso gerechtfertigt … wie sonst durch
+die Vorbereitung"; "allein der 6-Akkord findet sich oft"; in minor "Die
+Wendepunktgesetze müssen dabei unbedingt berücksichtigt werden").
+Original prose.
 
-The seventh degree entered your writing under guard: prepared, resolved,
-never doubled. Now it is partly freed. In **first inversion**, vii° needs no
-preparation at all — it passes between two shapes of the tonic while the
-bass walks by step: **I – vii°6 – I6**. Its third is doubled, its diminished
-fifth is softened by the position, and it behaves like what it truly is: a
-piece of the dominant, passing through.
+The seventh degree first entered under strict guard: its diminished fifth
+prepared and resolved. In **first inversion** it is freed. Between I and
+I6 the bass walks C – D – E, and **vii°6** simply passes: the melody of
+the voices justifies the dissonance as preparation did before. Its third,
+the bass note D, is doubled. In minor the same holds — with the turning
+points: G sharp still rises to A. In root position, keep the old care.
 
-The same freedom holds in minor — with the turning points still in force:
-the raised leading tone in vii° rises home.
+## On screen (video: TheFreerSeventhDegree)
 
-In root position, keep the old care.
-
-## Narration (video: FreerSeventh)
-
-1. The seventh degree entered under guard. Now it walks free — in first
-   inversion.
-2. Between I and I6, the bass walks by step, and vii°6 simply passes.
-   No preparation. The third is doubled.
-3. In minor, the same — and the raised leading tone still rises home.
-4. In root position, keep the old care. In inversion, it is free.
+- title: vii°6: the seventh degree passes freely
+- passing: I, vii°6, I6: the bass walks up, C, D, E.
+- free: The dissonant F arrives unprepared: the moving voices justify it.
+- third: Its third, D, is the bass note, and it is doubled.
+- minor: In minor the same, and G sharp, a turning point, still rises to A.
+- remember: In first inversion vii° may pass freely. In root position, keep the old care.

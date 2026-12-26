@@ -1,27 +1,25 @@
-# The shortest way — and what not to do
+# The shortest way
 
-**Source**: Harmonielehre, 3rd ed. (1922), ch. IV pp. 43–47 (connection
-procedure and pupil's checklist p. 46), p. 44/137 ("Gesetz des nächsten
-Weges"), pp. 72–87 (parallels excursus; pupil's rule p. 87). Original English
-prose.
+**Source**: Schoenberg, Harmonielehre, 3rd ed. (1922), ch. IV, section
+"Verbindung der tonalen Haupt- und Nebendreiklänge", p. 44 ("Gesetz des
+nächsten Weges"). Original prose.
 
-Connecting two chords is a procedure, not a guess:
+Schoenberg's first instruction for connecting chords: let each voice move
+only when it must, and then by the smallest step that works for all the
+voices. He borrows a phrase he once heard from Bruckner, the **law of the
+shortest way** (*Gesetz des nächsten Weges*). The bass takes the new
+root, the harmonic band stays, and the remaining voices slide to the
+nearest tone of the new chord. A voice that leaps where it could step
+breaks the law: the connection still has the right chord, but the voice
+no longer sings a line.
 
-1. the **bass** takes the new root;
-2. find the **band** — the shared tone — and keep it in the same voice;
-3. every other voice moves to the **nearest** chord tone.
+## On screen (video: ShortestWay)
 
-Why so careful? Because the lazy alternative — every voice simply climbing in
-parallel — makes the voices stop being voices: they fuse into one thickened
-line. Open parallel fifths and octaves are what that fusion sounds like, and
-while you are learning, they are completely forbidden.
-
-## Narration (video: ShortestWay)
-
-1. Here is I in four parts. We want to reach IV.
-2. The procedure: bass takes the new root. Find the band — C — it stays.
-   The others move to the nearest tone: E to F, G to A.
-3. Listen: four voices, but the motion is almost invisible.
-4. And the wrong way: march every voice up in parallel. Octaves and fifths
-   in parallel — the voices melt into one. Forbidden while you learn.
-5. Hold the band; take the shortest way.
+- title: The shortest way
+- band: I to IV: the bass takes the new root, the band C stays.
+- nearest: The others go to the nearest tone: G steps up to A, E to F.
+- law: Each voice moves only as far as it must: the law of the shortest way.
+- wrong: Not like this: the tenor leaps a seventh where a step would do.
+- wrong-label: leap
+- hear: The right way once more: every voice glides to its new tone.
+- remember: Hold the band; every other voice moves to the nearest tone.

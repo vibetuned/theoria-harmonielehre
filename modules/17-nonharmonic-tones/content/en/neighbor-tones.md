@@ -1,34 +1,21 @@
-# Neighbor tones: written-out ornaments
+# Neighbour tones
 
-**Source**: Harmonielehre, 3rd ed. (1922), ch. XVII, section
-"Wechselnoten" (pp. ~434 ff.). Original English prose.
+**Source**: Harmonielehre, 3rd ed. (1922), chapter „Harmoniefremde" Töne,
+pp. 411–413, ex. 258–264 (printed pages, checked against the scan).
+Original English prose.
 
-The **neighbor tone (Wechselnote)** is best explained as a notated
+The neighbour tone (Wechselnote) is best explained as a written-out
 ornament (Manier) or as a motive: a figure of one or more foreign tones
-that **circumscribes a consonant tone** — steps off it and returns.
+that circles a consonant tone — it steps off and returns. The trill, with
+or without its closing turn, is nothing but such neighbour tones in a
+chain. Usually the circling tones are the nearest ones, above or below;
+chromatic neighbours serve too, "anfangs vielleicht mit einiger Vorsicht"
+— at first with some caution.
 
-- The **trill** is nothing but a chain of neighbor tones, written out.
-- Usually the circling tones are the nearest neighbors, above or below —
-  but they need not be: the interrupted suspension is itself a cross of
-  suspension and neighbor tone.
-- **Chromatic** neighbors are available too — at first with some caution.
-- The free suspension on a weak beat is hardly anything other than a
-  neighbor tone; in both, what matters is the resolution.
+## On screen (video: NeighborTones)
 
-Schoenberg's needle: in the dance-hall formula the D and B circle a C —
-and that C is itself "foreign" to the harmony. A system in which the
-ornament resolves to an outlaw has catalogued the wrong things.
-
-## Narration (video: NeighborTones)
-
-1. The neighbor tone steps off a chord tone and returns: an ornament,
-   written out.
-2. Upper neighbor: E, F, E over the held tonic. Lower neighbor: E, D
-   sharp, E — chromatic neighbors serve too, at first with caution.
-3. The trill is the same figure in a chain: neighbor tones in quick
-   succession.
-4. The circling tones are usually the nearest neighbors — but the
-   interrupted suspension shows they need not be.
-5. And the needle: in the popular formula the neighbors circle a tone
-   that is itself called "foreign". The catalogue, not the music, is
-   what fails.
+- title: Neighbour tones
+- upper: The chord holds. E steps up to F and back: an upper neighbour tone.
+- lower: Or down a semitone, to D♯, and back: a chromatic neighbour.
+- trill: A trill is just neighbour tones in a chain, written out.
+- remember: A neighbour tone steps off a chord tone and returns to it.

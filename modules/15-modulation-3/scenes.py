@@ -1,355 +1,248 @@
-"""Module 15 lessons: the long journeys, by way of stations.
+"""Module 15 lessons (Harmonielehre ch. XV, "Modulation in den II., V. und
+VI. Quintenzirkel ... durch Zerlegung des Weges und durch Zwischentonarten"):
+the far journeys built from simple ones — the second circle as 1 + 1, the
+fifth as 4 + 1, the sixth as 3 + 3 (where up and down meet), and beyond
+the sixth, the shorter road the other way.
+
+One idea per video; every word on screen comes from content/<lang>/. Every
+leg of a journey is analysed in both its keys (ChordStaff.analysis, pivot
+boxed); CHORD_EXAMPLES checks each key's segment in its own key under
+Schoenberg's rules (theoria.rules.schoenberg).
 
 Render:
-    PYGLET_SHADOW_WINDOW=0 uv run manimgl courses/harmony-1/modules/15-modulation-3/scenes.py ByWayOfStations -w -l
+    PYGLET_SHADOW_WINDOW=0 uv run manimgl courses/harmony-1/modules/15-modulation-3/scenes.py TheSecondCircle -w -l
 """
 
 import numpy as np
-from manimlib import (
-    DOWN,
-    PI,
-    TAU,
-    UP,
-    Arrow,
-    FadeIn,
-    FadeOut,
-    Scene,
-    Text,
-    VGroup,
-    Write,
-)
+from manimlib import PI, UP, ArcBetweenPoints, FadeIn, VGroup
 
-from theoria.audio import add_chord_sequence_sound, add_pitches_sound
-from theoria.notation.staff import grand_staff_for, place_satb
-from theoria.theme import BLUE, HIGHLIGHT, INK, MUTED, ORANGE
+from theoria.notation.chords import ChordStaff, play_chords
+from theoria.notation.lesson import LessonScene, big, words
+from theoria.theme import BLUE, GREEN, HIGHLIGHT, INK
 
-MAJORS = ("C", "G", "D", "A", "E", "B", "F#/Gb", "Db", "Ab", "Eb", "Bb", "F")
-CIRCLE_CENTER = np.array([0.0, -0.5, 0.0])
+# --- every four-part example the videos show (bass, tenor, alto, soprano) ---
+I_C = ("C3", "E4", "G4", "C5")
+# the second circle: C - G (station) - D
+VI_C = ("A2", "E4", "A4", "C5")
+V7_G = ("D3", "F#4", "A4", "C5")  # its seventh C held from vi
+I_G = ("G2", "D4", "G4", "B4")
+V7_D = ("A2", "C#4", "G4", "A4")  # its seventh G held from G's tonic
+I_D = ("D3", "D4", "F#4", "A4")
+# five circles: C - E (station, the four-circle road) - B
+III_C = ("E3", "E4", "G4", "B4")
+V_B_MAJOR = ("B2", "D#4", "F#4", "B4")
+I_E = ("E3", "E4", "G#4", "B4")
+V7_B = ("F#3", "E4", "F#4", "A#4")
+I_B = ("B2", "D#4", "F#4", "B4")
+# six circles down, 3 + 3: C - E flat - G flat (the tonic turns dominant twice)
+C7 = ("C3", "E4", "B-4", "C5")
+F_MINOR = ("F2", "F4", "A-4", "C5")
+B_FLAT_7 = ("B-2", "D4", "A-4", "B-4")
+E_FLAT = ("E-3", "E-4", "G4", "B-4")
+E_FLAT_7 = ("E-3", "E-4", "G4", "D-5")
+A_FLAT_MINOR = ("A-2", "E-4", "A-4", "C-5")
+D_FLAT_7 = ("D-3", "D-4", "F4", "C-5")
+G_FLAT = ("G-3", "D-4", "G-4", "B-4")
+F_SHARP = ("F#3", "C#4", "F#4", "A#4")  # the same keys as G_FLAT
+# beyond the sixth: C sharp major = D flat major
+C_SHARP = ("C#3", "G#3", "E#4", "C#5")
+D_FLAT = ("D-3", "A-3", "F4", "D-5")
+
+CHORD_EXAMPLES = {
+    "second-in-c": {"key": "C", "chords": [("I", I_C), ("vi", VI_C)]},
+    "second-in-g": {"key": "G", "chords": [("ii", VI_C), ("V7", V7_G), ("I", I_G)]},
+    "second-in-d": {"key": "D", "chords": [("IV", I_G), ("V7", V7_D), ("I", I_D)]},
+    "fifth-in-c": {"key": "C", "chords": [("I", I_C), ("iii", III_C)]},
+    "fifth-in-e": {"key": "E", "chords": [("i", III_C), ("V", V_B_MAJOR), ("I", I_E)]},
+    "fifth-in-b": {"key": "B", "chords": [("IV", I_E), ("V7", V7_B), ("I", I_B)]},
+    "sixth-in-c": {"key": "C", "chords": [("I", I_C), ("V7/iv", C7), ("iv", F_MINOR)]},
+    "sixth-in-e-flat": {"key": "E-", "chords": [("ii", F_MINOR), ("V7", B_FLAT_7), ("I", E_FLAT)]},
+    "sixth-on-from-e-flat": {"key": "E-", "chords": [("I", E_FLAT), ("V7/iv", E_FLAT_7), ("iv", A_FLAT_MINOR)]},
+    "sixth-in-g-flat": {"key": "G-", "chords": [("ii", A_FLAT_MINOR), ("V7", D_FLAT_7), ("I", G_FLAT)]},
+    "f-sharp-major": {"key": "F#", "connect": False, "chords": [("I", F_SHARP)]},
+    "g-flat-major": {"key": "G-", "connect": False, "chords": [("I", G_FLAT)]},
+    "c-sharp-major": {"key": "C#", "connect": False, "chords": [("I", C_SHARP)]},
+    "d-flat-major": {"key": "D-", "connect": False, "chords": [("I", D_FLAT)]},
+}
+
+CHORD_SECONDS = 1.2
+ROW_GAP = 0.55
 
 
-def _ring(names, radius, font_size, center=CIRCLE_CENTER):
-    ring = VGroup()
-    for i, name in enumerate(names):
-        angle = PI / 2 - i * TAU / 12
-        position = center + radius * np.array([np.cos(angle), np.sin(angle), 0.0])
-        label = Text(name, font_size=font_size)
-        label.move_to(position)
-        ring.add(label)
-    return ring
+def system(chords, key="C", rows: int = 2) -> ChordStaff:
+    """A grand staff leaving room for `rows` analysis rows under it."""
+    staff = ChordStaff(chords, key=key, staff_space=0.28, bounds=None)
+    return staff.fit(3.15, -2.5, numeral_room=0.75 + ROW_GAP * (rows - 1))
 
 
-def _grand(scene, n_slots):
-    staves, xs = grand_staff_for(n_slots)
-    scene.play(Write(staves["treble"].lines), Write(staves["bass"].lines))
-    scene.play(
-        Write(staves["treble"].clef("gClef")), Write(staves["bass"].clef("fClef"))
-    )
-    return staves, xs
+def key_numerals(staff: ChordStaff, pairs, color=INK, key_color=BLUE) -> VGroup:
+    """One row of numerals, a key label left of each group's first numeral."""
+    group = VGroup()
+    for key_label, start, labels in pairs:
+        mobs = [staff.numeral(start + k, text, size=40, color=color) for k, text in enumerate(labels)]
+        key = words(key_label, 36, key_color, weight="BOLD")
+        key.move_to(np.array([mobs[0].get_left()[0] - 0.2 - key.get_width() / 2, mobs[0].get_center()[1], 0.0]))
+        group.add(VGroup(key, *mobs))
+    return group
 
 
-def _chord(scene, staves, pitches, x, label_text, duration=1.0, label_size=21):
-    heads, extras = place_satb(staves, pitches, x)
-    label = Text(label_text, font_size=label_size)
-    label.move_to(staves["bass"].point_for(x + 0.7, -6))
-    add_pitches_sound(scene, list(pitches), duration=duration)
-    scene.play(
-        FadeIn(VGroup(extras, *heads.values()), lag_ratio=0.15, scale=0.8),
-        FadeIn(label),
-        run_time=0.75,
-    )
-    return heads
+def fifths_ladder(names, y: float = 0.7, gap: float = 2.0, color=BLUE, size: float = 60):
+    """Keys one step apart on the circle of fifths: names, and an arc with
+    its step number between neighbours. Returns (keys, arcs, numbers)."""
+    n = len(names)
+    xs = [(k - (n - 1) / 2) * gap for k in range(n)]
+    keys = VGroup(*(big(name, color=INK, size=size).move_to(np.array([x, y, 0.0])) for name, x in zip(names, xs)))
+    arcs, numbers = VGroup(), VGroup()
+    for k in range(n - 1):
+        arc = ArcBetweenPoints(np.array([xs[k] + 0.35, y + 0.5, 0.0]), np.array([xs[k + 1] - 0.35, y + 0.5, 0.0]),
+                               angle=-PI / 2.2).set_stroke(color, width=5)
+        arcs.add(arc)
+        numbers.add(words(str(k + 1), 36, color, weight="BOLD").next_to(arc, UP, buff=0.1))
+    return keys, arcs, numbers
 
 
-class ByWayOfStations(Scene):
+class _Journey(LessonScene):
+    def ladder(self, names, key, y=0.7, gap=2.0, color=BLUE, clear=True):
+        keys, arcs, numbers = fifths_ladder(names, y=y, gap=gap, color=color)
+        self.play(FadeIn(keys[0]), run_time=0.3)
+        self.say(key)
+        for k in range(len(names) - 1):
+            self.play(FadeIn(arcs[k]), FadeIn(numbers[k]), FadeIn(keys[k + 1]), run_time=0.35)
+            self.wait(0.35)
+        self.settle(extra=0.5)
+        if clear:
+            self.clear_stage()
+        return VGroup(keys, arcs, numbers)
+
+    def leg(self, chords, rows, pivot, key_name, caption, color=HIGHLIGHT):
+        """One leg of a journey: the system, both keys' numerals, the pivot
+        boxed, the chords played under a caption."""
+        staff = system(chords, key=key_name)
+        analysis = staff.analysis(rows)
+        box = staff.pivot_box(pivot, analysis)
+        self.play(FadeIn(staff), FadeIn(analysis), FadeIn(box), run_time=0.5)
+        self.say(caption)
+        play_chords(self, staff, seconds=CHORD_SECONDS, last=1.8, color=color)
+        self.settle()
+        return staff, analysis, box
+
+
+# ---------------------------------------------------------------------------
+
+
+class TheSecondCircle(_Journey):
     def construct(self):
-        # {[1]} Checkpoint: title and the circle
-        title = Text("By way of stations", font_size=40).to_edge(UP)
-        self.play(Write(title))
-        majors = _ring(MAJORS, 2.6, 30)
-        self.play(FadeIn(majors, lag_ratio=0.06), run_time=2.0)
+        # {[1]} Checkpoint: title; C to D — two steps, few shared chords
+        self.title(tag=True)
+        ladder = self.ladder(["C", "G", "D"], "near", gap=2.6, clear=False)
 
-        # {[2]} Checkpoint: the second circle — near on paper, little shared
-        direct = Arrow(
-            majors[0].get_center(), majors[2].get_center(), buff=0.35, fill_color=MUTED
-        )
-        puzzle = Text(
-            "C to D: so near on paper — so little shared in tones",
-            font_size=24,
-            color=MUTED,
-        )
-        puzzle.to_edge(DOWN, buff=0.35)
-        add_pitches_sound(self, ["C4"], duration=0.8)
-        self.play(
-            majors[0].animate.set_color(INK).scale(1.25),
-            majors[2].animate.set_color(MUTED).scale(1.15),
-            FadeIn(direct),
-            FadeIn(puzzle),
-        )
-        self.wait(1.4)
+        # {[2]} Checkpoint: divide the road — C to G, then G to D
+        ladder[1][0].set_stroke(HIGHLIGHT)
+        ladder[1][1].set_stroke(GREEN)
+        ladder[0][1].set_color(HIGHLIGHT)
+        self.caption("divide", extra=0.3)
+        self.clear_stage()
 
-        # {[3]} Checkpoint: divide the road — the station
-        self.play(FadeOut(puzzle), FadeOut(direct))
-        leg1 = Arrow(
-            majors[0].get_center(), majors[1].get_center(), buff=0.35, fill_color=BLUE
-        )
-        leg2 = Arrow(
-            majors[1].get_center(), majors[2].get_center(), buff=0.35, fill_color=BLUE
-        )
-        divide = Text(
-            "divide the road: C to G you know — G to D you know",
-            font_size=24,
-            color=BLUE,
-        )
-        divide.to_edge(DOWN, buff=0.35)
-        add_pitches_sound(self, ["C4", "G4"], duration=0.8, qpm=90)
-        add_pitches_sound(self, ["G4", "D5"], duration=0.8, qpm=90)
-        self.play(
-            majors[1].animate.set_color(HIGHLIGHT).scale(1.15),
-            majors[2].animate.set_color(BLUE),
-            FadeIn(leg1),
-            FadeIn(leg2),
-            FadeIn(divide),
-        )
-        self.wait(1.5)
+        # {[3]} Checkpoint: first leg — vi of C is ii of G, G touched
+        staff, rows, box = self.leg([I_C, VI_C, V7_G, I_G],
+                                    [("C:", ["I", "vi", None, None]), ("G:", [None, "ii", "V7", "I"])], 1, "C", "leg1")
 
-        # {[4]} Checkpoint: the principle generalizes
-        self.play(FadeOut(divide))
-        closing = Text(
-            "the middle key is a station: touch it, don't settle it — every distance falls",
-            font_size=22,
-        )
-        closing.to_edge(DOWN, buff=0.35)
-        self.play(FadeIn(closing))
-        self.wait(2.0)
+        # {[4]} Checkpoint: a station, not a home
+        staff.light(3, BLUE)
+        rows[1][2].set_color(HIGHLIGHT)
+        self.caption("station", extra=0.3)
+        self.clear_stage()
+
+        # {[5]} Checkpoint: second leg — G's tonic is IV of D
+        staff, rows, box = self.leg([I_G, V7_D, I_D],
+                                    [("G:", ["I", None, None]), ("D:", ["IV", "V7", "I"])], 0, "C", "leg2", color=GREEN)
+        for i in range(3):
+            rows[1][i].set_color(GREEN)
+        self.caption("home", extra=0.3)
+
+        # {[6]} Checkpoint: remember
+        self.remember()
 
 
-# realize_modulation([("C", [1, 6]), ("G", [(5,"7"), 1]), ("D", [(5,"7"), 1, 4, 5, 1])])
-VIA_G = (
-    ("I", ("C3", "E4", "G4", "C5")),
-    ("vi", ("A2", "E4", "A4", "C5")),
-    ("G: V7", ("D3", "F#4", "A4", "C5")),
-    ("I", ("G3", "D4", "G4", "B4")),
-    ("D: V7", ("A3", "C#4", "G4", "E5")),
-    ("I", ("D3", "A3", "F#4", "F#5")),
-    ("IV", ("G2", "B3", "D4", "G5")),
-    ("V", ("A2", "A3", "C#4", "E5")),
-    ("I", ("D3", "A3", "D4", "F#5")),
-)
-
-
-class TheSecondCircle(Scene):
+class FiveCircles(_Journey):
     def construct(self):
-        # {[1]} Checkpoint: title
-        title = Text("The second circle: C to D, through G", font_size=38).to_edge(UP)
-        self.play(Write(title))
-        staves, xs = _grand(self, len(VIA_G))
+        # {[1]} Checkpoint: title; five steps, built as four plus one
+        self.title(tag=True)
+        self.ladder(["C", "G", "D", "A", "E", "B"], "far", gap=2.0)
 
-        # {[2]} Checkpoint: the first leg — the familiar door toward G
-        chords = {}
-        for (label_text, pitches), x in zip(VIA_G[:4], xs[:4]):
-            chords[x] = _chord(self, staves, pitches, x, label_text)
-        leg1 = Text(
-            "the first leg you know: vi, then G's dominant — touching G",
-            font_size=23,
-            color=HIGHLIGHT,
-        )
-        leg1.next_to(staves["bass"].lines, DOWN, buff=1.2)
-        self.play(FadeIn(leg1))
-        self.wait(1.2)
+        # {[2]} Checkpoint: four circles first — into E
+        staff, rows, box = self.leg([I_C, III_C, V_B_MAJOR, I_E],
+                                    [("C:", ["I", "iii", None, None]), ("E:", [None, "i", "V", "I"])], 1, "C", "leg1")
 
-        # {[3]} Checkpoint: a station, not a home — G's tonic is IV of D
-        self.play(FadeOut(leg1))
-        station = Text(
-            "no cadence: G is a station — its tonic is already IV of D",
-            font_size=23,
-            color=ORANGE,
-        )
-        station.next_to(staves["bass"].lines, DOWN, buff=1.2)
-        self.play(
-            *(head.animate.set_color(ORANGE) for head in chords[xs[3]].values()),
-            FadeIn(station),
-        )
-        self.wait(1.3)
+        # {[3]} Checkpoint: E is a station
+        staff.light(3, BLUE)
+        self.caption("station", extra=0.3)
+        self.clear_stage()
 
-        # {[4]} Checkpoint: the second leg settles D
-        self.play(FadeOut(station))
-        for (label_text, pitches), x in zip(VIA_G[4:], xs[4:]):
-            chords[x] = _chord(self, staves, pitches, x, label_text, duration=0.85)
-        settle = Text(
-            "the second leg: D's dominant — and the cadence settles home",
-            font_size=23,
-            color=BLUE,
-        )
-        settle.next_to(staves["bass"].lines, DOWN, buff=1.2)
-        self.play(FadeIn(settle))
-        self.wait(1.2)
+        # {[4]} Checkpoint: one step more — E is IV of B
+        staff, rows, box = self.leg([I_E, V7_B, I_B],
+                                    [("E:", ["I", None, None]), ("B:", ["IV", "V7", "I"])], 0, "C", "leg2", color=GREEN)
 
-        # {[5]} Checkpoint: the whole journey heard
-        self.play(FadeOut(settle))
-        closing = Text("two sharps, two legs, one journey", font_size=25)
-        closing.next_to(staves["bass"].lines, DOWN, buff=1.2)
-        add_chord_sequence_sound(self, [list(p) for _, p in VIA_G], chord_duration=0.9)
-        self.play(FadeIn(closing))
-        self.wait(8.5)
+        # {[5]} Checkpoint: remember
+        self.remember()
 
 
-# realize_modulation([("C", [1, 3]), ("E", [(5,"7"), 1]), ("B", [(5,"7"), 1, 4, 5, 1])])
-VIA_E = (
-    ("I", ("C3", "E4", "G4", "C5")),
-    ("iii", ("E3", "E4", "G4", "B4")),
-    ("E: V7", ("B2", "D#4", "A4", "B4")),
-    ("I", ("E3", "E4", "G#4", "B4")),
-    ("B: V7", ("F#3", "E4", "F#4", "A#4")),
-    ("I", ("B2", "D#4", "F#4", "B4")),
-    ("IV", ("E3", "E4", "G#4", "B4")),
-    ("V", ("F#3", "C#4", "F#4", "A#4")),
-    ("I", ("B2", "D#4", "F#4", "B4")),
-)
-
-
-class TheLongJourneys(Scene):
+class TheMeetingPoint(_Journey):
     def construct(self):
-        # {[1]} Checkpoint: title
-        title = Text("The long journeys: C to B, through E", font_size=38).to_edge(UP)
-        self.play(Write(title))
-        staves, xs = _grand(self, len(VIA_E))
+        # {[1]} Checkpoint: title; six steps up, six steps down
+        self.title(tag=True)
+        up = self.ladder(["C", "G", "D", "A", "E", "B", "F♯"], "up", y=1.6, gap=1.9, clear=False)
+        down = self.ladder(["C", "F", "B♭", "E♭", "A♭", "D♭", "G♭"], "down", y=-0.9, gap=1.9, color=HIGHLIGHT,
+                           clear=False)
+        up[0][-1].set_color(GREEN)
+        down[0][-1].set_color(GREEN)
+        self.wait(0.6)
+        self.clear_stage()
 
-        # {[2]} Checkpoint: the strong first leg — three circles at once
-        chords = {}
-        for (label_text, pitches), x in zip(VIA_E[:4], xs[:4]):
-            chords[x] = _chord(self, staves, pitches, x, label_text)
-        leg1 = Text(
-            "first leg: to E with one strong chord — four circles at once",
-            font_size=23,
-            color=HIGHLIGHT,
-        )
-        leg1.next_to(staves["bass"].lines, DOWN, buff=1.2)
-        self.play(
-            chords[xs[2]]["D#4"].animate.set_color(ORANGE),
-            FadeIn(leg1),
-        )
-        self.wait(1.3)
+        # {[2]} Checkpoint: F sharp major is G flat major
+        pair = ChordStaff([F_SHARP, G_FLAT], width=9.5)
+        names = key_numerals(pair, [("F♯:", 0, ["I"]), ("G♭:", 1, ["I"])])
+        self.play(FadeIn(pair), FadeIn(names), run_time=0.5)
+        self.say("same")
+        play_chords(self, pair, seconds=1.6, last=2.0, color=GREEN)
+        self.settle()
+        self.clear_stage()
 
-        # {[3]} Checkpoint: station, then the second leg
-        self.play(FadeOut(leg1))
-        for (label_text, pitches), x in zip(VIA_E[4:], xs[4:]):
-            chords[x] = _chord(self, staves, pitches, x, label_text, duration=0.85)
-        leg2 = Text(
-            "station — then B's dominant, and the cadence settles five sharps",
-            font_size=23,
-            color=BLUE,
-        )
-        leg2.next_to(staves["bass"].lines, DOWN, buff=1.2)
-        self.play(
-            chords[xs[4]]["A#4"].animate.set_color(ORANGE),
-            FadeIn(leg2),
-        )
-        self.wait(1.3)
+        # {[3]} Checkpoint: first leg — C to E flat
+        self.leg([I_C, C7, F_MINOR, B_FLAT_7, E_FLAT],
+                 [("C:", ["I", "V7/iv", "iv", None, None]), ("E♭:", [None, None, "ii", "V7", "I"])], 2, "C", "first")
+        self.clear_stage()
 
-        # {[4]} Checkpoint: the map is closed
-        self.play(FadeOut(leg2))
-        closing = Text(
-            "the map is closed: from any key, every key is reachable",
-            font_size=24,
-        )
-        closing.next_to(staves["bass"].lines, DOWN, buff=1.2)
-        add_chord_sequence_sound(self, [list(p) for _, p in VIA_E], chord_duration=0.9)
-        self.play(FadeIn(closing))
-        self.wait(8.5)
+        # {[4]} Checkpoint: second leg — E flat to G flat, the same road
+        self.leg([E_FLAT, E_FLAT_7, A_FLAT_MINOR, D_FLAT_7, G_FLAT],
+                 [("E♭:", ["I", "V7/iv", "iv", None, None]), ("G♭:", [None, None, "ii", "V7", "I"])], 2, "C", "second",
+                 color=GREEN)
+
+        # {[5]} Checkpoint: remember
+        self.remember()
 
 
-# realize_modulation([("C", [1, 2]), ("E-", [(5,"7"), 1]), ("G-", [(5,"7"), 1, 4, 5, 1])])
-VIA_EB = (
-    ("I", ("C3", "E4", "G4", "C5")),
-    ("ii", ("D3", "D4", "F4", "A4")),
-    ("Eb: V7", ("B-2", "D4", "F4", "A-4")),
-    ("I", ("E-3", "B-3", "E-4", "G4")),
-    ("Gb: V7", ("D-3", "C-4", "F4", "A-4")),
-    ("I", ("G-3", "B-3", "D-4", "G-4")),
-    ("IV", ("C-3", "C-4", "E-4", "G-4")),
-    ("V", ("D-3", "A-3", "D-4", "F4")),
-    ("I", ("G-2", "B-3", "D-4", "G-4")),
-)
-
-
-class TheMeetingPoint(Scene):
+class BeyondTheSixth(_Journey):
     def construct(self):
-        # {[1]} Checkpoint: title and the circle
-        title = Text("The meeting point", font_size=40).to_edge(UP)
-        self.play(Write(title))
-        majors = _ring(MAJORS, 2.6, 30)
-        self.play(FadeIn(majors, lag_ratio=0.06), run_time=2.0)
+        # {[1]} Checkpoint: title; seven steps up — C sharp major
+        self.title(tag=True)
+        self.ladder(["C", "G", "D", "A", "E", "B", "F♯", "C♯"], "seven", y=1.6, gap=1.65, clear=False)
 
-        # {[2]} Checkpoint: two roads, one destination
-        sharp_road = VGroup(
-            Arrow(majors[0].get_center(), majors[3].get_center(), buff=0.35, fill_color=BLUE),
-            Arrow(majors[3].get_center(), majors[6].get_center(), buff=0.35, fill_color=BLUE),
-        )
-        flat_road = VGroup(
-            Arrow(majors[0].get_center(), majors[9].get_center(), buff=0.35, fill_color=ORANGE),
-            Arrow(majors[9].get_center(), majors[6].get_center(), buff=0.35, fill_color=ORANGE),
-        )
-        roads = Text(
-            "up six through A, or down six through E flat: the same tones",
-            font_size=23,
-        )
-        roads.to_edge(DOWN, buff=0.35)
-        add_pitches_sound(self, ["F#3", "F#4"], duration=1.5)
-        self.play(
-            majors[0].animate.set_color(INK).scale(1.25),
-            majors[3].animate.set_color(BLUE),
-            majors[9].animate.set_color(ORANGE),
-            majors[6].animate.set_color(HIGHLIGHT).scale(1.2),
-            FadeIn(sharp_road, lag_ratio=0.3),
-            FadeIn(flat_road, lag_ratio=0.3),
-            FadeIn(roads),
-        )
-        self.wait(1.8)
+        # {[2]} Checkpoint: five steps down — D flat major
+        self.ladder(["C", "F", "B♭", "E♭", "A♭", "D♭"], "five", y=-0.9, gap=1.65, color=HIGHLIGHT)
 
-        # {[3]} Checkpoint: the flat road, worked — arriving in G flat
-        self.play(
-            FadeOut(roads), FadeOut(sharp_road), FadeOut(flat_road), FadeOut(majors)
-        )
-        staves, xs = _grand(self, len(VIA_EB))
-        chords = {}
-        for (label_text, pitches), x in zip(VIA_EB, xs):
-            chords[x] = _chord(self, staves, pitches, x, label_text, duration=0.85)
-        spelled = Text(
-            "arrived from the flat side: everything spelled in flats — down to C flat",
-            font_size=22,
-            color=ORANGE,
-        )
-        spelled.next_to(staves["bass"].lines, DOWN, buff=1.2)
-        self.play(
-            chords[xs[6]]["C-3"].animate.set_color(ORANGE),
-            chords[xs[6]]["C-4"].animate.set_color(ORANGE),
-            FadeIn(spelled),
-        )
-        self.wait(1.5)
+        # {[3]} Checkpoint: the same sound
+        sharp = ChordStaff([C_SHARP], key="C#", width=5.9, center=(-3.5, 0.5))
+        flat = ChordStaff([D_FLAT], key="D-", width=5.9, center=(3.6, 0.5))
+        labels = VGroup(key_numerals(sharp, [("C♯:", 0, ["I"])]), key_numerals(flat, [("D♭:", 0, ["I"])]))
+        self.play(FadeIn(sharp), FadeIn(flat), FadeIn(labels), run_time=0.5)
+        self.say("same")
+        play_chords(self, sharp, last=1.8, color=BLUE)
+        play_chords(self, flat, last=2.0, color=HIGHLIGHT)
+        self.settle()
 
-        # {[4]} Checkpoint: the seventh and eighth circles — count the other way
-        self.play(FadeOut(spelled))
-        wrap = Text(
-            "the seventh circle? beyond the seam you are nearer the other way:",
-            font_size=23,
-        )
-        wrap2 = Text(
-            "seven sharps IS five flats — eight is four",
-            font_size=23,
-            color=HIGHLIGHT,
-        )
-        group = VGroup(wrap, wrap2).arrange(DOWN, buff=0.25)
-        group.next_to(staves["bass"].lines, DOWN, buff=1.0)
-        self.play(FadeIn(group))
-        self.wait(1.8)
+        # {[4]} Checkpoint: beyond six, count the other way
+        self.caption("rule", extra=0.5)
 
-        # {[5]} Checkpoint: why the map closes at six
-        self.play(FadeOut(group))
-        closing = Text(
-            "the circle turns every far journey into a short one — the map closes at six",
-            font_size=22,
-        )
-        closing.next_to(staves["bass"].lines, DOWN, buff=1.2)
-        add_chord_sequence_sound(self, [list(p) for _, p in VIA_EB], chord_duration=0.9)
-        self.play(FadeIn(closing))
-        self.wait(8.5)
+        # {[5]} Checkpoint: remember
+        self.remember()
